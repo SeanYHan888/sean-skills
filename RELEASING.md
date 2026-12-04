@@ -2,8 +2,8 @@
 
 ## Prepare
 
-1. Update the version in `.claude-plugin/plugin.json` and add the matching
-   entry to `CHANGELOG.md`.
+1. Update the changed plugin's `version` in `.claude-plugin/marketplace.json`
+   and add the matching entry to `CHANGELOG.md`.
 2. Run `bash scripts/validate-release.sh` from the repository root.
    For workflow changes, also run the simulated cases in `evals/README.md`
    and record results and limitations. Package validation alone does not prove
@@ -20,10 +20,10 @@
 4. Trigger skills.sh indexing by installing the public repository:
 
    ```bash
-   npx skills@latest add SeanYHan888/remote-training-monitor --skill '*'
+   npx skills@latest add SeanYHan888/sean-skills --skill '*'
    ```
 
-5. After the cache refreshes, verify the repository page and all four skill
+5. After the cache refreshes, verify the repository page and all eight skill
    pages on skills.sh. Confirm that the install command shown there resolves
    the expected repository and skill names.
 6. Verify the Claude Code marketplace install in a clean profile or isolated

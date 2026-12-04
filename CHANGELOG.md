@@ -1,8 +1,17 @@
 # Changelog
 
-All notable changes to Remote Training Monitor are documented here.
+All notable changes to sean-skills are documented here.
 
 ## Unreleased
+
+- Rename the repository to `sean-skills` and make it a collection of skill
+  groups. The Claude Code marketplace is now `sean-skills` with two plugins,
+  `remote-training-monitor` and `thinking-partner`; reinstall with
+  `/plugin install remote-training-monitor@sean-skills`. The root
+  `plugin.json` is replaced by entries in `marketplace.json`.
+- Add the Thinking Partner group: `thinking-partner` and the `/spar`,
+  `/verify` and `/understand` shortcuts (`docs/thinking-partner.md`).
+- Move the Remote Training Monitor guide to `docs/remote-training-monitor.md`.
 
 - Replace the five state dimensions with three readable fields: one run
   lifecycle (`PLANNED`, `APPROVED`, `QUEUED`, `RUNNING`, `PASSED`, `FAILED`,

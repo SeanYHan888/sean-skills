@@ -15,9 +15,10 @@ timers. [Full guide →](docs/thinking-partner.md)
 | Skill | What it does |
 | --- | --- |
 | [`thinking-partner`](skills/thinking-partner/) | Routes to learn, debate, verify, understand or park/resume and loads one playbook |
-| [`spar`](skills/spar/) | `/spar <thesis>`: debate and pressure-test an idea |
-| [`verify`](skills/verify/) | `/verify <claim>`: audit a claim or mental model with a verdict |
-| [`understand`](skills/understand/) | `/understand <system>`: build and test your model of a codebase |
+| [`think-learn`](skills/think-learn/) | `/think-learn <topic>`: derive a concept from first principles |
+| [`think-spar`](skills/think-spar/) | `/think-spar <thesis>`: debate and pressure-test an idea |
+| [`think-verify`](skills/think-verify/) | `/think-verify <claim>`: audit a claim or mental model with a verdict |
+| [`think-understand`](skills/think-understand/) | `/think-understand <system>`: build and test your model of a codebase |
 
 ## Remote Training Monitor
 
@@ -40,14 +41,14 @@ duplicate skills.
 ### skills.sh (Claude Code, Codex and other agents)
 
 ```bash
-npx skills@latest add SeanYHan888/sean-skills --skill thinking-partner spar verify understand
+npx skills@latest add SeanYHan888/sean-skills --skill thinking-partner think-learn think-spar think-verify think-understand
 ```
 
 ```bash
 npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor remote-job-watchdog remote-job-phase-gate remote-job-watch-and-fix
 ```
 
-Install a group whole: `spar`, `verify` and `understand` need
+Install a group whole: the four `think-*` shortcuts need
 `thinking-partner`, and the remote-training router needs its three
 companions. `npx skills update` pulls newer versions.
 

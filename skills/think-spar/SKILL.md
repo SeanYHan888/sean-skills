@@ -1,5 +1,5 @@
 ---
-name: spar
+name: think-spar
 description: Enter Intellectual Sparring mode to debate a thesis, test assumptions, and sharpen thinking.
 disable-model-invocation: true
 argument-hint: "<thesis, idea, or topic to debate>"

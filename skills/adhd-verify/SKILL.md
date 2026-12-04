@@ -1,5 +1,5 @@
 ---
-name: think-verify
+name: adhd-verify
 description: Audit a hypothesis, causal narrative, mental model, or claim with explicit verdict and evidence provenance.
 disable-model-invocation: true
 argument-hint: "<claim, hypothesis, or reasoning to verify>"

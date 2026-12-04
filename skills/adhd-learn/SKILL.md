@@ -1,5 +1,5 @@
 ---
-name: think-learn
+name: adhd-learn
 description: Learn a concept, algorithm, protocol, or domain by deriving it from First Principles, one concrete problem at a time.
 disable-model-invocation: true
 argument-hint: "<concept, algorithm, protocol, or domain to learn>"

@@ -9,8 +9,11 @@ All notable changes to sean-skills are documented here.
   `remote-training-monitor` and `thinking-partner`; reinstall with
   `/plugin install remote-training-monitor@sean-skills`. The root
   `plugin.json` is replaced by entries in `marketplace.json`.
-- Add the Thinking Partner group: `thinking-partner` and the `/spar`,
-  `/verify` and `/understand` shortcuts (`docs/thinking-partner.md`).
+- Add the Thinking Partner group: `thinking-partner` and the `/think-learn`,
+  `/think-spar`, `/think-verify` and `/think-understand` shortcuts
+  (`docs/thinking-partner.md`). The shortcuts share the `think-` prefix so
+  they stay unique beside other skill collections; the earlier `spar`,
+  `verify` and `understand` names are gone.
 - Move the Remote Training Monitor guide to `docs/remote-training-monitor.md`.
 
 - Replace the five state dimensions with three readable fields: one run

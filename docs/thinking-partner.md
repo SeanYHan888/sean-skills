@@ -13,11 +13,12 @@ before theory, and a place to park tangents so they stop pulling at you.
 | Skill | How it starts | What it does |
 | --- | --- | --- |
 | [`thinking-partner`](../skills/thinking-partner/) | Automatically, from intent, or `/thinking-partner <mode> <topic>` | Routes to one of five playbooks and loads only that one |
-| [`spar`](../skills/spar/) | `/spar <thesis>` only | Intellectual Sparring: steelman the other side, find load-bearing assumptions |
-| [`verify`](../skills/verify/) | `/verify <claim>` only | Verification: audit a claim or mental model, lead with a verdict and evidence provenance |
-| [`understand`](../skills/understand/) | `/understand <system>` only | System Understanding: Big Picture → Zoom In → Zoom Out against the real code |
+| [`think-learn`](../skills/think-learn/) | `/think-learn <topic>` only | Discovery Learning: derive the idea from a concrete problem, one question at a time |
+| [`think-spar`](../skills/think-spar/) | `/think-spar <thesis>` only | Intellectual Sparring: steelman the other side, find load-bearing assumptions |
+| [`think-verify`](../skills/think-verify/) | `/think-verify <claim>` only | Verification: audit a claim or mental model, lead with a verdict and evidence provenance |
+| [`think-understand`](../skills/think-understand/) | `/think-understand <system>` only | System Understanding: Big Picture → Zoom In → Zoom Out against the real code |
 
-`spar`, `verify` and `understand` set `disable-model-invocation`, so they run
+The four `think-*` shortcuts set `disable-model-invocation`, so they run
 only when you type them. Each is a shortcut into one `thinking-partner`
 playbook and needs `thinking-partner` installed beside it.
 
@@ -45,7 +46,7 @@ and routes learning, sparring and verification requests to this skill.
 ## Install
 
 ```bash
-npx skills@latest add SeanYHan888/sean-skills --skill thinking-partner spar verify understand
+npx skills@latest add SeanYHan888/sean-skills --skill thinking-partner think-learn think-spar think-verify think-understand
 ```
 
 Or as a Claude Code plugin:
@@ -58,11 +59,11 @@ Or as a Claude Code plugin:
 ## Usage
 
 ```text
-/thinking-partner learn how a KV cache makes decoding faster
-/spar "RAG is obsolete once context windows reach 10M tokens"
-/verify my explanation of why this training run diverged
-/understand the request lifecycle in this repo
+/think-learn how a KV cache makes decoding faster
+/think-spar "RAG is obsolete once context windows reach 10M tokens"
+/think-verify my explanation of why this training run diverged
+/think-understand the request lifecycle in this repo
 ```
 
 In plugin installs, the commands carry the plugin namespace, for example
-`/thinking-partner:spar`.
+`/thinking-partner:think-spar`.

@@ -1,5 +1,5 @@
 ---
-name: understand
+name: think-understand
 description: Assess, reverse-engineer from First Principles, and deepen understanding of an existing or AI-built system.
 disable-model-invocation: true
 argument-hint: "<repo, module, mechanism, or system question>"

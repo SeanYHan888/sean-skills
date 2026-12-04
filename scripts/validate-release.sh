@@ -45,7 +45,7 @@ for skill_name in \
   remote-job-watchdog \
   remote-job-phase-gate \
   remote-job-watch-and-fix \
-  thinking-partner \
+  adhd-partner \
   adhd-learn \
   adhd-spar \
   adhd-verify \

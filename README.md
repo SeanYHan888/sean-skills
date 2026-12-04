@@ -10,7 +10,8 @@ on its own.
 
 A first-principles thinking partner, paced for ADHD-style attention: one
 question at a time, concrete problems before theory, milestones instead of
-timers. [Full guide →](docs/thinking-partner.md)
+timers. [Full guide →](docs/thinking-partner.md) ·
+[Global instructions to pair it with →](docs/global-instructions-example.md)
 
 | Skill | What it does |
 | --- | --- |

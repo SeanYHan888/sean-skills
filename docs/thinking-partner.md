@@ -42,6 +42,7 @@ global agent instructions (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`,
 `GEMINI.md`). The protocol sets the everyday defaults (bottom line first for
 direct questions, one or two sentences per paragraph, one question at a time)
 and routes learning, sparring and verification requests to this skill.
+Copy it from [global-instructions-example.md](global-instructions-example.md).
 
 ## Install
 

@@ -4,6 +4,9 @@ All notable changes to sean-skills are documented here.
 
 ## Unreleased
 
+- Add `docs/global-instructions-example.md`: the always-on Thinking
+  Partnership Protocol that pairs with the skills. The router's hand-off no
+  longer names a slash command, so renaming a shortcut touches one place.
 - Rename the repository to `sean-skills` and make it a collection of skill
   groups. The Claude Code marketplace is now `sean-skills` with two plugins,
   `remote-training-monitor` and `thinking-partner`; reinstall with

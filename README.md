@@ -15,10 +15,10 @@ timers. [Full guide →](docs/thinking-partner.md)
 | Skill | What it does |
 | --- | --- |
 | [`thinking-partner`](skills/thinking-partner/) | Routes to learn, debate, verify, understand or park/resume and loads one playbook |
-| [`think-learn`](skills/think-learn/) | `/think-learn <topic>`: derive a concept from first principles |
-| [`think-spar`](skills/think-spar/) | `/think-spar <thesis>`: debate and pressure-test an idea |
-| [`think-verify`](skills/think-verify/) | `/think-verify <claim>`: audit a claim or mental model with a verdict |
-| [`think-understand`](skills/think-understand/) | `/think-understand <system>`: build and test your model of a codebase |
+| [`adhd-learn`](skills/adhd-learn/) | `/adhd-learn <topic>`: derive a concept from first principles |
+| [`adhd-spar`](skills/adhd-spar/) | `/adhd-spar <thesis>`: debate and pressure-test an idea |
+| [`adhd-verify`](skills/adhd-verify/) | `/adhd-verify <claim>`: audit a claim or mental model with a verdict |
+| [`adhd-understand`](skills/adhd-understand/) | `/adhd-understand <system>`: build and test your model of a codebase |
 
 ## Remote Training Monitor
 
@@ -41,14 +41,14 @@ duplicate skills.
 ### skills.sh (Claude Code, Codex and other agents)
 
 ```bash
-npx skills@latest add SeanYHan888/sean-skills --skill thinking-partner think-learn think-spar think-verify think-understand
+npx skills@latest add SeanYHan888/sean-skills --skill thinking-partner adhd-learn adhd-spar adhd-verify adhd-understand
 ```
 
 ```bash
 npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor remote-job-watchdog remote-job-phase-gate remote-job-watch-and-fix
 ```
 
-Install a group whole: the four `think-*` shortcuts need
+Install a group whole: the four `adhd-*` shortcuts need
 `thinking-partner`, and the remote-training router needs its three
 companions. `npx skills update` pulls newer versions.
 

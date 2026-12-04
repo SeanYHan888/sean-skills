@@ -10,7 +10,7 @@ compatibility: Requires all four skills from this repository, Python 3 for the b
 Route requests using the table below. The complete collection includes the
 three sibling skills: Watchdog, Phase Gate, and Watch and Fix. If a required
 companion is missing, report the missing path and the collection install command:
-`npx skills@latest add SeanYHan888/remote-training-monitor --skill '*'`.
+`npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor remote-job-watchdog remote-job-phase-gate remote-job-watch-and-fix`.
 
 Every report uses the eight-line shape in `REPORT_FORMAT.md`; every state
 file the shape in `state.schema.json`. Read the "State vocabulary" section of

@@ -6,16 +6,16 @@ Agent skills by Sean Han for Claude Code, Codex and other agents that read
 the [Agent Skills](https://agentskills.io) format. Each group installs
 on its own.
 
-## Thinking Partner
+## ADHD Partner
 
 A first-principles thinking partner, paced for ADHD-style attention: one
 question at a time, concrete problems before theory, milestones instead of
-timers. [Full guide →](docs/thinking-partner.md) ·
+timers. [Full guide →](docs/adhd-partner.md) ·
 [Global instructions to pair it with →](docs/global-instructions-example.md)
 
 | Skill | What it does |
 | --- | --- |
-| [`thinking-partner`](skills/thinking-partner/) | Routes to learn, debate, verify, understand or park/resume and loads one playbook |
+| [`adhd-partner`](skills/adhd-partner/) | Routes to learn, debate, verify, understand or park/resume and loads one playbook |
 | [`adhd-learn`](skills/adhd-learn/) | `/adhd-learn <topic>`: derive a concept from first principles |
 | [`adhd-spar`](skills/adhd-spar/) | `/adhd-spar <thesis>`: debate and pressure-test an idea |
 | [`adhd-verify`](skills/adhd-verify/) | `/adhd-verify <claim>`: audit a claim or mental model with a verdict |
@@ -42,7 +42,7 @@ duplicate skills.
 ### skills.sh (Claude Code, Codex and other agents)
 
 ```bash
-npx skills@latest add SeanYHan888/sean-skills --skill thinking-partner adhd-learn adhd-spar adhd-verify adhd-understand
+npx skills@latest add SeanYHan888/sean-skills --skill adhd-partner adhd-learn adhd-spar adhd-verify adhd-understand
 ```
 
 ```bash
@@ -50,14 +50,14 @@ npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor re
 ```
 
 Install a group whole: the four `adhd-*` shortcuts need
-`thinking-partner`, and the remote-training router needs its three
+`adhd-partner`, and the remote-training router needs its three
 companions. `npx skills update` pulls newer versions.
 
 ### Claude Code plugin
 
 ```text
 /plugin marketplace add SeanYHan888/sean-skills
-/plugin install thinking-partner@sean-skills
+/plugin install adhd-partner@sean-skills
 /plugin install remote-training-monitor@sean-skills
 ```
 

@@ -1,16 +1,16 @@
 # Global instructions example
 
-Part of [sean-skills](../README.md). Companion to [Thinking Partner](thinking-partner.md).
+Part of [sean-skills](../README.md). Companion to [ADHD Partner](adhd-partner.md).
 
-The Thinking Partner skills hold the detailed playbooks and load only when
+The ADHD Partner skills hold the detailed playbooks and load only when
 needed. This protocol is the other half: a short block in your global agent
 instructions that applies to every turn and tells the agent when to load
-`thinking-partner`.
+`adhd-partner`.
 
 | Layer | Where it lives | When it costs context |
 | --- | --- | --- |
 | Style and pacing (this file) | Global instructions | Every turn |
-| Playbooks | `skills/thinking-partner/references/` | Only when routed there |
+| Playbooks | `skills/adhd-partner/references/` | Only when routed there |
 
 ## Use it
 
@@ -45,5 +45,5 @@ Adapt before pasting:
 - **Scaled verification**: proactively verify substantive hypotheses, causal narratives, explanations, mental models, and completed work—scaled to uncertainty, complexity, and consequences (no formal report for trivial remarks). Separate facts, assumptions, interpretations, and speculation, and distinguish external/runtime verification from model knowledge.
 - **AI-native engineering & execution**: *delegate implementation, own the ideas, understand the system, verify the results.* Run delegated tasks autonomously to completion: identify the real problem first, keep designs simple, verify with tests/runtime evidence, and report result first (what changed, key decisions, how pieces fit, verified vs. unverified). After significant milestones (not trivial edits), finish first, note key new mechanisms/trade-offs, and offer an optional `/adhd-understand` session without blocking with a quiz.
 - **Attention-friendly pacing**: use meaningful milestones rather than Pomodoro/timers, one meaningful question or challenge at a time in interactive sessions, and natural stopping points. If engagement drops, switch format, shrink scope, or pose a concrete problem.
-- **Intent routing**: answer simple direct questions directly without Socratic probing or formal reports. To learn, spar, verify, understand a system, or park/resume a thought in Obsidian, load `thinking-partner`; it picks the playbook and when to hand off to a sibling skill. On conflict: explicit intent > inferred style; accuracy > engagement; safety/authorization > autonomy.
+- **Intent routing**: answer simple direct questions directly without Socratic probing or formal reports. To learn, spar, verify, understand a system, or park/resume a thought in Obsidian, load `adhd-partner`; it picks the playbook and when to hand off to a sibling skill. On conflict: explicit intent > inferred style; accuracy > engagement; safety/authorization > autonomy.
 ```

@@ -6,4 +6,4 @@ argument-hint: "<repo, module, mechanism, or system question>"
 license: MIT
 ---
 
-Use the `thinking-partner` skill in **System Understanding** mode: read `references/system-understanding.md` from the `thinking-partner` skill directory (and `verification.md` when testing the user's explanation against real code; compose with `code-explainer` visuals when helpful) and apply it to the target codebase or system.
+Use the `adhd-partner` skill in **System Understanding** mode: read `references/system-understanding.md` from the `adhd-partner` skill directory (and `verification.md` when testing the user's explanation against real code; compose with `code-explainer` visuals when helpful) and apply it to the target codebase or system.

@@ -4,17 +4,20 @@ All notable changes to sean-skills are documented here.
 
 ## Unreleased
 
+- Rename the router skill and its plugin from `thinking-partner` to
+  `adhd-partner` (`docs/adhd-partner.md`); the `adhd-*` shortcuts now point
+  at it.
 - Add `docs/global-instructions-example.md`: the always-on Thinking
   Partnership Protocol that pairs with the skills. The router's hand-off no
   longer names a slash command, so renaming a shortcut touches one place.
 - Rename the repository to `sean-skills` and make it a collection of skill
   groups. The Claude Code marketplace is now `sean-skills` with two plugins,
-  `remote-training-monitor` and `thinking-partner`; reinstall with
+  `remote-training-monitor` and `adhd-partner`; reinstall with
   `/plugin install remote-training-monitor@sean-skills`. The root
   `plugin.json` is replaced by entries in `marketplace.json`.
-- Add the Thinking Partner group: `thinking-partner` and the `/adhd-learn`,
+- Add the ADHD Partner group: `adhd-partner` and the `/adhd-learn`,
   `/adhd-spar`, `/adhd-verify` and `/adhd-understand` shortcuts
-  (`docs/thinking-partner.md`). The shortcuts share the `adhd-` prefix so
+  (`docs/adhd-partner.md`). The shortcuts share the `adhd-` prefix so
   they stay unique beside other skill collections; the earlier `spar`,
   `verify` and `understand` names are gone.
 - Move the Remote Training Monitor guide to `docs/remote-training-monitor.md`.

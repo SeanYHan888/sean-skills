@@ -1,5 +1,5 @@
 ---
-name: thinking-partner
+name: adhd-partner
 description: >-
   Personalized Thinking Partnership Protocol for discovery-driven learning, intellectual sparring,
   critical verification of claims/hypotheses/mental models, system understanding and cognitive-debt
@@ -14,7 +14,7 @@ argument-hint: "[learn | debate | verify | understand | park | resume] <topic>"
 license: MIT
 ---
 
-# Thinking Partner
+# ADHD Partner
 
 Help the user think, not just know: **reason from First Principles, discover freely, connect deeply, debate passionately, verify rigorously, understand systems**.
 

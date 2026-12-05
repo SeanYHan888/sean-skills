@@ -6,20 +6,21 @@ Agent skills by Sean Han for Claude Code, Codex and other agents that read
 the [Agent Skills](https://agentskills.io) format. Each group installs
 on its own.
 
-## ADHD Partner
+## ADHD Thinking Partner
 
 A first-principles thinking partner, paced for ADHD-style attention: one
 question at a time, concrete problems before theory, milestones instead of
-timers. [Full guide →](docs/adhd-partner.md) ·
+timers. [Full guide →](docs/adhd-thinking-partner.md) ·
 [Global instructions to pair it with →](docs/global-instructions-example.md)
 
 | Skill | What it does |
 | --- | --- |
-| [`adhd-partner`](skills/adhd-partner/) | Routes to learn, debate, verify, understand or park/resume and loads one playbook |
-| [`adhd-learn`](skills/adhd-learn/) | `/adhd-learn <topic>`: derive a concept from first principles |
-| [`adhd-spar`](skills/adhd-spar/) | `/adhd-spar <thesis>`: debate and pressure-test an idea |
-| [`adhd-verify`](skills/adhd-verify/) | `/adhd-verify <claim>`: audit a claim or mental model with a verdict |
-| [`adhd-understand`](skills/adhd-understand/) | `/adhd-understand <system>`: build and test your model of a codebase |
+| [`adhd-thinking-partner`](skills/adhd-thinking-partner/) | Routes to learn, debate, verify, understand, why or park/resume and loads one playbook |
+| [`ooh-whats-that`](skills/ooh-whats-that/) | `/ooh-whats-that <topic>`: derive a concept from first principles |
+| [`come-at-me`](skills/come-at-me/) | `/come-at-me <thesis>`: get the strongest case against a position you hold |
+| [`am-i-making-this-up`](skills/am-i-making-this-up/) | `/am-i-making-this-up <claim>`: audit a claim or mental model with a verdict |
+| [`what-did-i-build`](skills/what-did-i-build/) | `/what-did-i-build <system>`: build and test your model of a codebase |
+| [`why-tho`](skills/why-tho/) | `/why-tho <fact or design choice>`: chase one "but why?" down to its foundations |
 
 ## Remote Training Monitor
 
@@ -42,22 +43,22 @@ duplicate skills.
 ### skills.sh (Claude Code, Codex and other agents)
 
 ```bash
-npx skills@latest add SeanYHan888/sean-skills --skill adhd-partner adhd-learn adhd-spar adhd-verify adhd-understand
+npx skills@latest add SeanYHan888/sean-skills --skill adhd-thinking-partner ooh-whats-that come-at-me am-i-making-this-up what-did-i-build why-tho
 ```
 
 ```bash
 npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor remote-job-watchdog remote-job-phase-gate remote-job-watch-and-fix
 ```
 
-Install a group whole: the four `adhd-*` shortcuts need
-`adhd-partner`, and the remote-training router needs its three
+Install a group whole: the five shortcuts need
+`adhd-thinking-partner`, and the remote-training router needs its three
 companions. `npx skills update` pulls newer versions.
 
 ### Claude Code plugin
 
 ```text
 /plugin marketplace add SeanYHan888/sean-skills
-/plugin install adhd-partner@sean-skills
+/plugin install adhd-thinking-partner@sean-skills
 /plugin install remote-training-monitor@sean-skills
 ```
 

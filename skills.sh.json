@@ -3,14 +3,15 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "ADHD partner",
-      "description": "Learn, debate, verify, and understand systems from first principles, one step at a time.",
+      "title": "ADHD thinking partner",
+      "description": "Learn, debate, verify, understand systems, and chase a \"but why\" to bedrock from first principles, one step at a time.",
       "skills": [
-        "adhd-partner",
-        "adhd-learn",
-        "adhd-spar",
-        "adhd-verify",
-        "adhd-understand"
+        "adhd-thinking-partner",
+        "ooh-whats-that",
+        "come-at-me",
+        "am-i-making-this-up",
+        "what-did-i-build",
+        "why-tho"
       ]
     },
     {

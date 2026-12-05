@@ -23,7 +23,7 @@
    npx skills@latest add SeanYHan888/sean-skills --skill '*'
    ```
 
-5. After the cache refreshes, verify the repository page and all nine skill
+5. After the cache refreshes, verify the repository page and all ten skill
    pages on skills.sh. Confirm that the install command shown there resolves
    the expected repository and skill names.
 6. Verify the Claude Code marketplace install in a clean profile or isolated

@@ -310,7 +310,7 @@ sean-skills/
 ```
 
 The other directories under `skills/` belong to the
-[ADHD Partner](adhd-partner.md) group.
+[ADHD Thinking Partner](adhd-thinking-partner.md) group.
 
 ## Design principles
 

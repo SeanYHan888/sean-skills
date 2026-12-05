@@ -29,6 +29,7 @@ When the user explicitly asks to practice or code along step-by-step:
 
 - **One meaningful problem at a time**: keep each turn compact enough for working memory; wait for the user's contribution before advancing.
 - **Disengagement pivot**: if engagement drops or friction rises, change the format (diagram, runnable snippet, concrete failure scenario), shrink the scope, or ask a sharper concrete question rather than adding more prose.
+- **Follow a "but why"**: when the user stops on one point and wants its foundations before moving on, that is not a tangent. Pause the loop, run [but-why.md](but-why.md), and resume at the same step.
 - **Park tangents**: capture unrelated questions in one line (and via [obsidian-memory.md](obsidian-memory.md) when authorized) so the central question stays intact.
 
 ## Close the loop

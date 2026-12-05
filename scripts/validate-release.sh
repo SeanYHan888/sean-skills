@@ -45,12 +45,12 @@ for skill_name in \
   remote-job-watchdog \
   remote-job-phase-gate \
   remote-job-watch-and-fix \
-  adhd-partner \
-  adhd-learn \
-  adhd-spar \
-  adhd-verify \
-  adhd-understand \
-  adhd-dive; do
+  adhd-thinking-partner \
+  ooh-whats-that \
+  come-at-me \
+  am-i-making-this-up \
+  what-did-i-build \
+  why-tho; do
   grep -Fq "$skill_name" <<<"$skills_output"
 done
 

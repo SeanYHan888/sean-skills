@@ -15,11 +15,12 @@ timers. [Full guide →](docs/adhd-partner.md) ·
 
 | Skill | What it does |
 | --- | --- |
-| [`adhd-partner`](skills/adhd-partner/) | Routes to learn, debate, verify, understand or park/resume and loads one playbook |
+| [`adhd-partner`](skills/adhd-partner/) | Routes to learn, debate, verify, understand, dive or park/resume and loads one playbook |
 | [`adhd-learn`](skills/adhd-learn/) | `/adhd-learn <topic>`: derive a concept from first principles |
 | [`adhd-spar`](skills/adhd-spar/) | `/adhd-spar <thesis>`: debate and pressure-test an idea |
 | [`adhd-verify`](skills/adhd-verify/) | `/adhd-verify <claim>`: audit a claim or mental model with a verdict |
 | [`adhd-understand`](skills/adhd-understand/) | `/adhd-understand <system>`: build and test your model of a codebase |
+| [`adhd-dive`](skills/adhd-dive/) | `/adhd-dive <behavior>`: go layer by layer beneath one behavior until it is explained |
 
 ## Remote Training Monitor
 
@@ -42,14 +43,14 @@ duplicate skills.
 ### skills.sh (Claude Code, Codex and other agents)
 
 ```bash
-npx skills@latest add SeanYHan888/sean-skills --skill adhd-partner adhd-learn adhd-spar adhd-verify adhd-understand
+npx skills@latest add SeanYHan888/sean-skills --skill adhd-partner adhd-learn adhd-spar adhd-verify adhd-understand adhd-dive
 ```
 
 ```bash
 npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor remote-job-watchdog remote-job-phase-gate remote-job-watch-and-fix
 ```
 
-Install a group whole: the four `adhd-*` shortcuts need
+Install a group whole: the five `adhd-*` shortcuts need
 `adhd-partner`, and the remote-training router needs its three
 companions. `npx skills update` pulls newer versions.
 

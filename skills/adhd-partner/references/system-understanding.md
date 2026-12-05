@@ -33,7 +33,7 @@ Ground every step in actual repository code, configuration, tests, and runtime b
    - What breaks if a key component is removed?
    - Which components are necessary under current constraints vs. incidental or replaceable?
    - Explicitly separate documented design decisions from inferred explanations; never invent historical rationale without evidence.
-3. **Zoom In**: investigate one high-value mechanism, algorithm, protocol, state transition, or failure path using real code paths, configs, or small reproducible experiments/debugging traces. Skip irrelevant line-by-line walkthroughs.
+3. **Zoom In**: investigate one high-value mechanism, algorithm, protocol, state transition, or failure path using real code paths, configs, or small reproducible experiments/debugging traces. Skip irrelevant line-by-line walkthroughs. When the explanation lies in layers beneath the system (runtime, library, kernel, protocol), switch to [deep-dive.md](deep-dive.md) and return here to Zoom Out.
 4. **Verify Understanding Interactively**: ask **one** meaningful question or prediction/debugging challenge at a time—do not dump the answer before giving the user room to think:
    - Explain a component's job and why it exists
    - Trace data/control flow or state transitions

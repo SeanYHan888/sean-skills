@@ -4,13 +4,14 @@
   "groupings": [
     {
       "title": "ADHD partner",
-      "description": "Learn, debate, verify, and understand systems from first principles, one step at a time.",
+      "description": "Learn, debate, verify, understand systems, and dive beneath abstractions from first principles, one step at a time.",
       "skills": [
         "adhd-partner",
         "adhd-learn",
         "adhd-spar",
         "adhd-verify",
-        "adhd-understand"
+        "adhd-understand",
+        "adhd-dive"
       ]
     },
     {

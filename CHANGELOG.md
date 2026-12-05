@@ -4,6 +4,11 @@ All notable changes to sean-skills are documented here.
 
 ## Unreleased
 
+- Add the `dive` mode to `adhd-partner` and the `/adhd-dive` shortcut
+  (`references/deep-dive.md`): descend layer by layer beneath one observable
+  behavior, predict before each reveal, label the evidence for every layer,
+  and stop at the first layer that explains it. System Understanding's Zoom
+  In hands off to it when the explanation lies below the user's own system.
 - Rename the router skill and its plugin from `thinking-partner` to
   `adhd-partner` (`docs/adhd-partner.md`); the `adhd-*` shortcuts now point
   at it.

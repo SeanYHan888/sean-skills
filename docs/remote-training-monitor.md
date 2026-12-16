@@ -112,9 +112,11 @@ A monitor has one of two wake modes:
   Its queue stage has no deadline and exits when the job starts, so the agent
   can run an early health check; its run stage exits when the job leaves its
   running states, when the plan's stall rule fires, or at a deadline counted
-  from the start time. A long job costs two or three agent turns. A crash
-  wakes the agent at once; a hang is noticed by the stall rule, or at the
-  deadline when the plan has none.
+  from the start time. One waiter covers every run a session watches; for
+  Slurm it is the bundled `scripts/slurm_waiter.py`, which reads times in UTC
+  and asks `sacct` about jobs `squeue` has dropped. A long job costs two or
+  three agent turns. A crash wakes the agent at once; a hang is noticed by the
+  stall rule, or at the deadline when the plan has none.
 - `INTERVAL`: timed wakes at a Cadence, for harnesses with no completion wake
   or when you ask for periodic check-ins. `ACTIVE` (10 min) when under about
   an hour remains, the job is unstable, or a phase boundary is near;
@@ -279,6 +281,7 @@ sean-skills/
 ├── CHANGELOG.md
 ├── RELEASING.md
 ├── scripts/validate-release.sh     # Local and CI release checks
+├── tests/                          # Tests for the bundled scripts
 ├── skills.sh.json                 # skills.sh page grouping
 ├── README.md
 ├── CONTEXT.md                       # Glossary of the terms the skills use
@@ -298,6 +301,7 @@ sean-skills/
     │   ├── state.schema.json        # Shape of state.json
     │   ├── scripts/
     │   │   ├── validate_state.py    # Checks a state.json against the schema
+    │   │   ├── slurm_waiter.py      # Completion waiter for any number of Slurm jobs
     │   │   └── board.py             # Renders the board from every state.json
     │   └── agents/
     │       └── openai.yaml          # Codex display metadata

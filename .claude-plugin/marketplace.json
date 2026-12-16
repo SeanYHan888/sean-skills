@@ -1,22 +1,54 @@
 {
-  "name": "seanyhan888-skills",
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "sean-skills",
   "owner": {
     "name": "SeanYHan888",
     "url": "https://github.com/SeanYHan888"
   },
-  "description": "Agent skills for safe remote training operations.",
+  "description": "Sean's agent skills: remote training operations and an attention-friendly thinking partner.",
   "plugins": [
     {
       "name": "remote-training-monitor",
       "source": "./",
-      "description": "A four-skill toolkit for planning, observing, gating, and recovering long-running jobs.",
+      "strict": false,
+      "version": "0.2.0",
+      "description": "Plan, observe, gate, and safely recover long-running remote training and batch jobs.",
+      "author": {
+        "name": "SeanYHan888",
+        "url": "https://github.com/SeanYHan888"
+      },
+      "repository": "https://github.com/SeanYHan888/sean-skills",
+      "license": "MIT",
       "category": "engineering",
-      "keywords": [
-        "remote-training",
-        "monitoring",
-        "slurm",
-        "kubernetes",
-        "machine-learning"
+      "keywords": ["remote-training", "monitoring", "slurm", "kubernetes", "machine-learning"],
+      "skills": [
+        "./skills/remote-training-monitor",
+        "./skills/remote-job-watchdog",
+        "./skills/remote-job-phase-gate",
+        "./skills/remote-job-watch-and-fix"
+      ]
+    },
+    {
+      "name": "adhd-thinking-partner",
+      "source": "./",
+      "strict": false,
+      "version": "0.4.0",
+      "description": "First-principles thinking partner for learning, sparring, verification, system understanding, and why-chains, paced for ADHD-style attention.",
+      "author": {
+        "name": "SeanYHan888",
+        "url": "https://github.com/SeanYHan888"
+      },
+      "repository": "https://github.com/SeanYHan888/sean-skills",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["learning", "first-principles", "verification", "adhd", "obsidian"],
+      "skills": [
+        "./skills/adhd-thinking-partner",
+        "./skills/ooh-whats-that",
+        "./skills/come-at-me",
+        "./skills/am-i-making-this-up",
+        "./skills/what-did-i-build",
+        "./skills/why-tho"
       ]
     }
   ]

@@ -3,6 +3,18 @@
   "notGrouped": "bottom",
   "groupings": [
     {
+      "title": "ADHD thinking partner",
+      "description": "Learn, debate, verify, understand systems, and chase a \"but why\" to bedrock from first principles, one step at a time.",
+      "skills": [
+        "adhd-thinking-partner",
+        "ooh-whats-that",
+        "come-at-me",
+        "am-i-making-this-up",
+        "what-did-i-build",
+        "why-tho"
+      ]
+    },
+    {
       "title": "Remote training",
       "description": "Plan, observe, approve, and recover long-running remote jobs.",
       "skills": [

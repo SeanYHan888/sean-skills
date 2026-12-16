@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Remote Training Monitor are documented here.
+All notable changes to sean-skills are documented here.
 
 ## Unreleased
 
@@ -21,6 +21,40 @@ All notable changes to Remote Training Monitor are documented here.
   catalog (whole sentences, named actors, values over adjectives, no
   arrows or commentary), reword its example and the History line shape
   (`<STATE>. Next: <NEXT>`), and apply the same rules to the board.
+- Rename the group to ADHD Thinking Partner and name each shortcut after what
+  you would say in the moment. The router skill and plugin are now
+  `adhd-thinking-partner` (`docs/adhd-thinking-partner.md`); reinstall with
+  `/plugin install adhd-thinking-partner@sean-skills`. The shortcuts drop the
+  `adhd-` prefix: `/adhd-learn` is `/ooh-whats-that`, `/adhd-spar` is
+  `/come-at-me`, `/adhd-verify` is `/am-i-making-this-up` and
+  `/adhd-understand` is `/what-did-i-build`. Entries below use the names of
+  their time.
+- Add the `why` mode to the router and the `/why-tho` shortcut
+  (`references/but-why.md`): follow one "but why?" down its chain of
+  reasons, label each reason by kind and basis, stop at bedrock, and return
+  to where the surrounding `learn` or `understand` session paused.
+- Add a Mode boundaries table to the router and the guide: route by what the
+  user is holding (nothing, a fact, a position, a claim, a system). Sparring
+  now states that it needs a position with a real other side, and hands
+  settled-by-evidence questions to `verify` and plain curiosity to `why`.
+- Rename the router skill and its plugin from `thinking-partner` to
+  `adhd-partner` (`docs/adhd-partner.md`); the `adhd-*` shortcuts now point
+  at it.
+- Add `docs/global-instructions-example.md`: the always-on Thinking
+  Partnership Protocol that pairs with the skills. The router's hand-off no
+  longer names a slash command, so renaming a shortcut touches one place.
+- Rename the repository to `sean-skills` and make it a collection of skill
+  groups. The Claude Code marketplace is now `sean-skills` with two plugins,
+  `remote-training-monitor` and `adhd-partner`; reinstall with
+  `/plugin install remote-training-monitor@sean-skills`. The root
+  `plugin.json` is replaced by entries in `marketplace.json`.
+- Add the ADHD Partner group: `adhd-partner` and the `/adhd-learn`,
+  `/adhd-spar`, `/adhd-verify` and `/adhd-understand` shortcuts
+  (`docs/adhd-partner.md`). The shortcuts share the `adhd-` prefix so
+  they stay unique beside other skill collections; the earlier `spar`,
+  `verify` and `understand` names are gone.
+- Move the Remote Training Monitor guide to `docs/remote-training-monitor.md`.
+
 - Replace the five state dimensions with three readable fields: one run
   lifecycle (`PLANNED`, `APPROVED`, `QUEUED`, `RUNNING`, `PASSED`, `FAILED`,
   `CANCELLED`), health while running (`FINE`, `SLOW`, `STALLED`, `UNKNOWN`)

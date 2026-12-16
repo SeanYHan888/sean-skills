@@ -29,11 +29,11 @@
       ]
     },
     {
-      "name": "adhd-partner",
+      "name": "adhd-thinking-partner",
       "source": "./",
       "strict": false,
       "version": "0.4.0",
-      "description": "First-principles thinking partner for learning, sparring, verification, and system understanding, paced for ADHD-style attention.",
+      "description": "First-principles thinking partner for learning, sparring, verification, system understanding, and why-chains, paced for ADHD-style attention.",
       "author": {
         "name": "SeanYHan888",
         "url": "https://github.com/SeanYHan888"
@@ -43,11 +43,12 @@
       "category": "productivity",
       "keywords": ["learning", "first-principles", "verification", "adhd", "obsidian"],
       "skills": [
-        "./skills/adhd-partner",
-        "./skills/adhd-learn",
-        "./skills/adhd-spar",
-        "./skills/adhd-verify",
-        "./skills/adhd-understand"
+        "./skills/adhd-thinking-partner",
+        "./skills/ooh-whats-that",
+        "./skills/come-at-me",
+        "./skills/am-i-making-this-up",
+        "./skills/what-did-i-build",
+        "./skills/why-tho"
       ]
     }
   ]

@@ -4,6 +4,22 @@ All notable changes to sean-skills are documented here.
 
 ## Unreleased
 
+- Rename the group to ADHD Thinking Partner and name each shortcut after what
+  you would say in the moment. The router skill and plugin are now
+  `adhd-thinking-partner` (`docs/adhd-thinking-partner.md`); reinstall with
+  `/plugin install adhd-thinking-partner@sean-skills`. The shortcuts drop the
+  `adhd-` prefix: `/adhd-learn` is `/ooh-whats-that`, `/adhd-spar` is
+  `/come-at-me`, `/adhd-verify` is `/am-i-making-this-up` and
+  `/adhd-understand` is `/what-did-i-build`. Entries below use the names of
+  their time.
+- Add the `why` mode to the router and the `/why-tho` shortcut
+  (`references/but-why.md`): follow one "but why?" down its chain of
+  reasons, label each reason by kind and basis, stop at bedrock, and return
+  to where the surrounding `learn` or `understand` session paused.
+- Add a Mode boundaries table to the router and the guide: route by what the
+  user is holding (nothing, a fact, a position, a claim, a system). Sparring
+  now states that it needs a position with a real other side, and hands
+  settled-by-evidence questions to `verify` and plain curiosity to `why`.
 - Rename the router skill and its plugin from `thinking-partner` to
   `adhd-partner` (`docs/adhd-partner.md`); the `adhd-*` shortcuts now point
   at it.

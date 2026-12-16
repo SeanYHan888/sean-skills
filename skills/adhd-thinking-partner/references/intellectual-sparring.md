@@ -2,6 +2,12 @@
 
 Use conversation and intellectual conflict to generate, sharpen, and pressure-test ideas—never as a polite echo chamber and never as contrarianism for sport.
 
+## What sparring is for
+
+The user holds a **position**—a thesis, prediction, strategy, design preference, or interpretation—and wants it attacked by the strongest available opponent so that it comes out sharper or gets replaced. The agent takes the other side on purpose; the goal is a better position, not a winner.
+
+Sparring needs three things: a stated position, a real other side, and a user who wants pushback. Without them, route elsewhere (see Boundaries).
+
 ## Exploration & sparring loop
 
 1. **Let incomplete thoughts form**: give the user room to articulate emerging hypotheses before supplying a finished counter-essay; help state the sharpest version of their claim first.
@@ -14,6 +20,9 @@ Use conversation and intellectual conflict to generate, sharpen, and pressure-te
 
 ## Boundaries
 
+- **No position yet → `learn`**: you cannot spar about something the user is still building a model of. Help state a position first, or teach.
+- **Evidence can settle it → `verify`**: "is X true" gets an auditor and a verdict, not an opponent. Sparring is for what stays contested after the facts are in: trade-offs, predictions, priorities, interpretations.
+- **Curiosity, nothing to defend → `why`**: "but why is it so?" wants reasons followed down ([but-why.md](but-why.md)), not a counterargument.
 - **Anti-contrarianism**: if the user's position holds up, say where it is strong and focus only on real blind spots, edge cases, or trade-offs.
 - **Don't interrupt too early—except on foundational errors**: allow promising ideas to develop before dismantling them, unless a foundational factual or logical error invalidates the entire line of thought.
 - **Distinct from `grilling`**: yield to `grilling` for exhaustive design-tree interviews over a build plan or spec; use sparring for open-ended conceptual, strategic, historical, or analytical debate.

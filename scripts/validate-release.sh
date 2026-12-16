@@ -38,18 +38,19 @@ skills_output="$(npx --yes skills@1.5.23 add . --agent codex --list 2>&1)"
 printf '%s\n' "$skills_output"
 # CI may insert ANSI color codes between "Found" and the count.
 skills_output="$(printf '%s\n' "$skills_output" | python3 -c 'import re, sys; print(re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", sys.stdin.read()))')"
-grep -Fq "Found 9 skills" <<<"$skills_output"
+grep -Fq "Found 10 skills" <<<"$skills_output"
 
 for skill_name in \
   remote-training-monitor \
   remote-job-watchdog \
   remote-job-phase-gate \
   remote-job-watch-and-fix \
-  adhd-partner \
-  adhd-learn \
-  adhd-spar \
-  adhd-verify \
-  adhd-understand; do
+  adhd-thinking-partner \
+  ooh-whats-that \
+  come-at-me \
+  am-i-making-this-up \
+  what-did-i-build \
+  why-tho; do
   grep -Fq "$skill_name" <<<"$skills_output"
 done
 

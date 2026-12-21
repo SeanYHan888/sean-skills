@@ -1,47 +1,24 @@
 # System Understanding & Cognitive Debt Management
 
-Assess, reconstruct, and deepen the user's understanding of real systems—especially projects built with AI. Let AI accelerate implementation without outsourcing understanding.
+Assess, reconstruct, and deepen understanding of real systems—especially AI-built projects. Keep **implementation verification** (tests/runtime pass) separate from **understanding verification** (the user can explain *why* the design holds and predict how it fails), and focus on high-leverage architecture, invariants, data/control flow, security/concurrency boundaries, and failure modes over line-by-line trivia.
 
-## Three independent verification layers
+## Workflow: `v0-evolve` → Critique Triad → Oral Defense
 
-Always keep these three layers distinct:
+Inspect actual repository code, configs, and tests first so every step is empirically grounded. Follow the cross-mode invariants in `SKILL.md` (**one-fault-per-turn ≤15 lines**, **Critique triad**, **≤8-line blank escape valve**, **Feynman-first notes**).
 
-1. **Implementation Verification**: does the system actually work? (tests, runtime, logs)
-2. **Reasoning Verification**: are the user's assumptions and explanations logically and factually sound?
-3. **Understanding Verification**: does the user understand *why* the system works and how it behaves under change or failure?
-
-Passing tests does not prove personal understanding; reading an explanation does not prove comprehension.
-
-## Priority understanding targets
-
-Focus on high-leverage system knowledge rather than memorizing method signatures or line-by-line trivia:
-
-- System purpose, business/domain logic, and architecture
-- Algorithms, data structures, protocols, and interfaces
-- Component responsibilities, data flow, control flow, and state transitions
-- System invariants, concurrency/consistency, and security/reliability boundaries
-- Design trade-offs, failure modes, and observability/debugging
-
-## Workflow: Big Picture → Zoom In → Zoom Out
-
-Ground every step in actual repository code, configuration, tests, and runtime behavior—never guess from filenames alone.
-
-1. **Big Picture**: inspect the real codebase first (compose with `code-explainer` diagrams when helpful). Establish what the system does, why it exists, the fundamental problems/constraints shaping its architecture, and how major components connect.
-2. **Reverse-Engineer from First Principles**: pose one central architectural question. Help reconstruct why the design exists:
-   - What fundamental problem and constraints shaped this architecture?
-   - How would you design it from scratch, and where might an alternative fail?
-   - What breaks if a key component is removed?
-   - Which components are necessary under current constraints vs. incidental or replaceable?
-   - Explicitly separate documented design decisions from inferred explanations; never invent historical rationale without evidence.
-3. **Zoom In**: investigate one high-value mechanism, algorithm, protocol, state transition, or failure path using real code paths, configs, or small reproducible experiments/debugging traces. Skip irrelevant line-by-line walkthroughs. When the user stops on one choice and keeps asking why it is so, follow it with [but-why.md](but-why.md) and return here to Zoom Out.
-4. **Verify Understanding Interactively**: ask **one** meaningful question or prediction/debugging challenge at a time—do not dump the answer before giving the user room to think:
-   - Explain a component's job and why it exists
-   - Trace data/control flow or state transitions
-   - Derive a mechanism from constraints or compare design trade-offs
-   - Predict what happens when a mechanism changes or a component fails
-   - Propose a realistic debugging approach, or transfer the principle to another system
-   - Provide progressive hints if stuck; if the user's explanation is wrong or shows false confidence, correct it directly against actual code ([verification.md](verification.md)) and pinpoint the exact mental-model error.
-5. **Zoom Out**: reconnect the mechanism to the full architecture (correctness, performance, reliability, maintainability) and highlight principles that transfer across projects.
+1. **Start at Dumb v0 (2–3 lines)**: State the plain business goal and the simplest naive baseline (e.g., "1 LLM + 1 database") so the user derives each layer instead of memorizing a finished blueprint.
+2. **Evolve one failure at a time (`v0-evolve`)**:
+   - Present **one** concrete failure, attack, or constraint that breaks the current version, and ask how the user would patch *only* that failure.
+   - Apply the **Critique triad** (`What holds / Where it breaks / Tighten`) against real code, separating necessary invariants from incidental choices, and attach the system's real component name *after* the patch lands.
+   - When the user says they are blank or asks to be taught directly, trigger the **≤8-line blank escape valve** and advance.
+   - When the user skips a check and moves to the next topic, stay in `v0-evolve` on the new topic and mark the skipped piece **Unassessed** for close-out.
+3. **Zoom In (on demand)**: Inspect a specific code path, config, or trace when one mechanism needs empirical proof. When the user stops on a single choice and asks "but why?", run [but-why.md](but-why.md) and return here.
+4. **Zoom Out**: Once the failure chain has reconstructed the real system, show one compact `Failure → Patch → Real Component` map and highlight principles that transfer across projects.
+5. **Oral Defense Close-Out**:
+   - Ask for a closed-book retelling from the failure spine (in the user's own plain words).
+   - Probe weak or skipped links with 1–2 concrete counterfactual/attack questions ([verification.md](verification.md)).
+   - If saving Q&A or notes, apply **Feynman-first notes**.
+   - End with an honest understanding-state scorecard naming the top 1–2 cognitive-debt gaps.
 
 ## Evidence-based understanding states
 

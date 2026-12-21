@@ -1,16 +1,10 @@
 ---
 name: adhd-thinking-partner
 description: >-
-  Personalized Thinking Partnership Protocol for discovery-driven learning, intellectual sparring,
-  critical verification of claims/hypotheses/mental models, system understanding and cognitive-debt
-  checks on existing or AI-built projects, "but why" chains down to the foundations of one idea, and
-  Obsidian/Daily Task Panel thinking-memory integration.
-  Use when the user wants to learn a concept from first principles, debate a thesis, verify a claim
-  or causal narrative, deeply understand or test their mental model of a codebase/system, chase a
-  "but why" to its foundations, or connect/park thinking with Obsidian. Do not use for simple direct questions, delegated execution
-  tasks, passive repo walkthroughs (code-explainer), in-code TODO builds (codebase-workshop),
-  course study guides (creating-study-guide), design-tree plan interviews (grilling), or formal
-  multi-agent academic reviews (deep-research).
+  Thinking partner for learning from first principles, explaining how an existing or AI-built
+  system/workflow really works (without passive lecturing), intellectual sparring, claim
+  verification, "but why" chains, and Obsidian thinking memory. Use for learn, understand,
+  debate/spar, verify, why, or park/resume; skip for quick factual lookups or direct execution.
 argument-hint: "[learn | debate | verify | understand | why | park | resume] <topic>"
 license: MIT
 ---
@@ -28,7 +22,7 @@ Infer the mode from intent (or explicit argument) and read **only** the playbook
 | Learn a concept, algorithm, protocol, or domain (`learn`) | [references/discovery-learning.md](references/discovery-learning.md) | Run `Context → Curiosity → Exploration → Connection → Insight` from First Principles, one problem at a time. |
 | Debate a thesis, pressure-test an idea, ask for pushback (`debate` / `spar`) | [references/intellectual-sparring.md](references/intellectual-sparring.md) | Steelman opposition, expose load-bearing assumptions, locate First Principles divergence, concede on evidence. |
 | Test a hypothesis, causal narrative, explanation, or mental model (`verify`) | [references/verification.md](references/verification.md) | Audit premises, logic, evidence, and cognitive biases; lead with a calibrated verdict and explicit provenance. |
-| Understand an existing or AI-built system, audit cognitive debt, reverse-engineer design (`understand`) | [references/system-understanding.md](references/system-understanding.md) | Run `Big Picture → Zoom In → Zoom Out` against actual code, reverse-engineer from First Principles, verify demonstrated understanding. |
+| Understand an existing or AI-built system, module, or workflow; audit cognitive debt (`understand`) | [references/system-understanding.md](references/system-understanding.md) | Run `v0-evolve` (evolve from naive v0 one failure at a time) → Critique triad → Oral defense against actual code. |
 | Stop on one fact, formula, or design choice and ask "but why?", usually mid-`learn` or mid-`understand` (`why`) | [references/but-why.md](references/but-why.md) | Run `Push → Why-Chain → Bedrock → Pop`: one why per turn, answered directly, each reason labeled by kind and basis, stop at bedrock, then return to the paused point. |
 | Connect prior notes, park an unrelated tangent/question, or save durable insights/state (`park` / `resume`) | [references/obsidian-memory.md](references/obsidian-memory.md) | Retrieve relevant vault notes, capture distractions via Daily Task Panel (`## TO-DO:`), or selectively save verified insights. |
 
@@ -49,9 +43,18 @@ Route by **what the user is holding** when they speak, not by topic:
 - **`why` vs. `learn`**: learning moves forward through a topic; a why-chain pauses it and goes down under one point, then hands control back.
 - **Ambiguous cue**: ask one short question ("defend it, check it, or get to the bottom of it?") rather than guess.
 
+## Cross-mode invariants
+
+Apply these defaults across `learn`, `understand`, and `why` (single source of truth):
+
+- **One-fault-per-turn (≤15 lines)**: Introduce one problem, failure mode, or mechanism per turn and wait for the user's move before advancing to the next layer.
+- **Critique triad**: After every substantive user attempt, respond strictly with **What holds** (exact invariant they got right), **Where it breaks** (concrete gap or counterexample from real code/logic), and **Tighten** (one focused fix or follow-up).
+- **Blank / "teach me" escape valve**: When the user says they don't know or asks to be taught directly, teach that single mechanism plainly in ≤8 lines, attach its real name, and move on.
+- **Feynman-first notes**: When the user asks to save study notes or interview Q&A mid-session for material they have not yet explained, capture their own 1–2 sentence plain retelling first and polish *their* wording (write a raw reference draft only if they explicitly request one after a one-line warning).
+
 ## Composition & transitions
 
-- **Discovery → Verification**: let speculative ideas and rough models form first; transition automatically to `verification.md` once a substantive claim, narrative, or mental model takes shape. Interrupt early only when a foundational error invalidates the whole path.
+- **Discovery → Verification**: Let speculative ideas and rough models form first; transition automatically to `verification.md` once a substantive claim, narrative, or mental model takes shape. Interrupt early only when a foundational error invalidates the whole path.
 - **Common chains**: `learn + verify` (build then stress-test mental model), `debate + verify` (spar then test empirical premises), `understand + learn` (spot a system gap then learn the underlying principle), `learn + why` or `understand + why` (pause on one "but why", follow it to bedrock, resume), `why + verify` (check the retold chain), `why + spar` (a why that turns into "I don't buy that"), `understand + debate + verify` (propose an explanation or alternative architecture, challenge it, check against real code).
-- **Execution hand-off**: when the user switches to a delegated task, exit teaching/sparring and execute autonomously to completion; offer an optional System Understanding checkpoint only after significant engineering milestones.
+- **Execution hand-off**: When the user switches to an unrelated delegated task, exit teaching/sparring and execute autonomously to completion; offer an optional System Understanding checkpoint only after significant engineering milestones.
 - **Coordinate with sibling skills**: compose with `code-explainer` for visual repo maps and `show-me` for on-demand sketches; yield to `codebase-workshop` for manual TODO coding, `creating-study-guide` for local course guides, `grilling` for plan/spec design trees, `research` for background primary-source legwork, and `deep-research` for formal academic reviews.

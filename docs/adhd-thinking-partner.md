@@ -16,7 +16,7 @@ before theory, and a place to park tangents so they stop pulling at you.
 | [`ooh-whats-that`](../skills/ooh-whats-that/) | `/ooh-whats-that <topic>` only | Discovery Learning: derive the idea from a concrete problem, one question at a time |
 | [`come-at-me`](../skills/come-at-me/) | `/come-at-me <thesis>` only | Intellectual Sparring: argue the strongest case against a position you hold |
 | [`am-i-making-this-up`](../skills/am-i-making-this-up/) | `/am-i-making-this-up <claim>` only | Verification: audit a claim or mental model, lead with a verdict and evidence provenance |
-| [`what-did-i-build`](../skills/what-did-i-build/) | `/what-did-i-build <system>` only | System Understanding: Big Picture → Zoom In → Zoom Out against the real code |
+| [`what-did-i-build`](../skills/what-did-i-build/) | `/what-did-i-build <system>` only | System Understanding: `v0-evolve` → Critique triad → Oral defense against the real code |
 | [`why-tho`](../skills/why-tho/) | `/why-tho <fact or design choice>` only | But Why: follow one "but why?" down its reasons to bedrock, then return to where you were |
 
 The five shortcuts set `disable-model-invocation`, so they run
@@ -30,7 +30,7 @@ playbook and needs `adhd-thinking-partner` installed beside it.
 | `learn` | [discovery-learning.md](../skills/adhd-thinking-partner/references/discovery-learning.md) | Context → Curiosity → Exploration → Connection → Insight → Verification |
 | `debate` | [intellectual-sparring.md](../skills/adhd-thinking-partner/references/intellectual-sparring.md) | Steelman, expose assumptions, concede on evidence |
 | `verify` | [verification.md](../skills/adhd-thinking-partner/references/verification.md) | Premises, logic, evidence, biases → calibrated verdict |
-| `understand` | [system-understanding.md](../skills/adhd-thinking-partner/references/system-understanding.md) | Big Picture → Zoom In → Zoom Out, then check your explanation |
+| `understand` | [system-understanding.md](../skills/adhd-thinking-partner/references/system-understanding.md) | `v0-evolve` (one failure at a time) → Critique triad → Oral defense |
 | `why` | [but-why.md](../skills/adhd-thinking-partner/references/but-why.md) | Push → Why-Chain → Bedrock → Pop, each reason labeled by kind and basis |
 | `park` / `resume` | [obsidian-memory.md](../skills/adhd-thinking-partner/references/obsidian-memory.md) | Find related vault notes, park tangents under `## TO-DO:` in today's daily note |
 

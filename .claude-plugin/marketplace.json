@@ -23,6 +23,7 @@
       "keywords": ["remote-training", "monitoring", "slurm", "kubernetes", "machine-learning"],
       "skills": [
         "./skills/remote-training-monitor",
+        "./skills/remote-job-preflight",
         "./skills/remote-job-watchdog",
         "./skills/remote-job-phase-gate",
         "./skills/remote-job-watch-and-fix"

@@ -61,7 +61,12 @@ request still requires a request to start before execution.
    (gate <hash prefix>)` in `state.json`, pause the heartbeat, and ask once
    for approval tied to that named phase and packet hash.
 4. After matching approval, revalidate entry conditions, target identities,
-   resource limits and absence of duplicates.
+   resource limits and absence of duplicates. For a new training launch,
+   including phase one, apply `../remote-job-preflight/SKILL.md`. Require a
+   fresh PASS bound to this packet and attempt before the GPU submitter runs.
+   If preparation itself is an approved phase, check its own prerequisites
+   and wait for its output before testing GPU readiness. Record missing
+   readiness as a blocker, preserving approval and the current phase.
 5. Launch the exact approved next phase once, record its scheduler or process
    identities under a new attempt in History and `state.json`, reset the
    observation cursor, advance `current_phase`, set the run state `QUEUED`

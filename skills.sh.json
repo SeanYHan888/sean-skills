@@ -19,6 +19,7 @@
       "description": "Plan, observe, approve, and recover long-running remote jobs.",
       "skills": [
         "remote-training-monitor",
+        "remote-job-preflight",
         "remote-job-watchdog",
         "remote-job-phase-gate",
         "remote-job-watch-and-fix"

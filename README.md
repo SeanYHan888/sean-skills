@@ -30,7 +30,8 @@ jobs on Slurm, Kubernetes, Docker, systemd and more.
 
 | Skill | What it does |
 | --- | --- |
-| [`remote-training-monitor`](skills/remote-training-monitor/) | Router: writes the Run Plan and composes the three below |
+| [`remote-training-monitor`](skills/remote-training-monitor/) | Router: writes the Run Plan and composes the four below |
+| [`remote-job-preflight`](skills/remote-job-preflight/) | Checks launch readiness and first-step evidence |
 | [`remote-job-watchdog`](skills/remote-job-watchdog/) | Read-only observation and completion reports |
 | [`remote-job-phase-gate`](skills/remote-job-phase-gate/) | Launches the next phase only after matching approval |
 | [`remote-job-watch-and-fix`](skills/remote-job-watch-and-fix/) | Bounded low-risk recovery |
@@ -47,11 +48,11 @@ npx skills@latest add SeanYHan888/sean-skills --skill adhd-thinking-partner ooh-
 ```
 
 ```bash
-npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor remote-job-watchdog remote-job-phase-gate remote-job-watch-and-fix
+npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor remote-job-preflight remote-job-watchdog remote-job-phase-gate remote-job-watch-and-fix
 ```
 
 Install a group whole: the five shortcuts need
-`adhd-thinking-partner`, and the remote-training router needs its three
+`adhd-thinking-partner`, and the remote-training router needs its four
 companions. `npx skills update` pulls newer versions.
 
 ### Claude Code plugin

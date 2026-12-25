@@ -2,20 +2,27 @@
 name: remote-training-monitor
 description: Plan and coordinate monitoring of long-running training, evaluation, and compute jobs. Use for watching jobs until they finish, a board of every run in a project, approval-gated pipelines, or authorized recovery; route one-shot job checks to Watchdog.
 license: MIT
-compatibility: Requires all four skills from this repository, Python 3 for the bundled scripts, and an agent with filesystem and shell access. Monitoring also requires background-process or scheduler support.
+compatibility: Requires the five remote training skills from this repository, Python 3 for the bundled scripts, and an agent with filesystem and shell access. Monitoring also requires background-process or scheduler support.
 ---
 
 # Remote Training Monitor
 
 Route requests using the table below. The complete collection includes the
-three sibling skills: Watchdog, Phase Gate, and Watch and Fix. If a required
+four sibling skills: Preflight, Watchdog, Phase Gate, and Watch and Fix. If a required
 companion is missing, report the missing path and the collection install command:
-`npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor remote-job-watchdog remote-job-phase-gate remote-job-watch-and-fix`.
+`npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor remote-job-preflight remote-job-watchdog remote-job-phase-gate remote-job-watch-and-fix`.
 
 Every report uses the eight-line shape and the Wording rules in
 `REPORT_FORMAT.md`; every state file the shape in `state.schema.json`. Read
 the "State vocabulary" section of `CONTROL_CONTRACT.md` once per session; read the rest of that file when a
 route enters recovery or a phase gate, or when authority is in question.
+
+## New training attempts
+
+Read `../remote-job-preflight/SKILL.md` when drafting a new training launch.
+Bind its readiness checks to the project adapter and Monitoring Contract.
+For offline-v1 use the checkout's `docs/training-adapter.md`. Preserve existing
+plans, attempts, waiters and approvals. Observing a job never authorizes launch.
 
 ## Routing
 

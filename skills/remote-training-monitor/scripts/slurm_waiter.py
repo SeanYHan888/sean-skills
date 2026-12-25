@@ -70,7 +70,7 @@ def parse_job(spec):
             raise ValueError(f"{spec!r}: expected key=value pairs, got {part!r}")
         name, value = part.split("=", 1)
         fields[name.strip()] = value.strip()
-    unknown = set(fields) - {"key", "job", "stage", "deadline", "status_file", "stall"}
+    unknown = set(fields) - {"key", "job", "stage", "deadline", "status_file", "stall", "first_step"}
     if unknown:
         raise ValueError(f"{spec!r}: unknown field(s) {', '.join(sorted(unknown))}")
     for name in ("key", "job", "stage"):
@@ -92,6 +92,12 @@ def parse_job(spec):
         raise ValueError(f"{spec!r}: deadline, status_file and stall belong to stage=run")
     if bool(fields.get("status_file")) != bool(fields.get("stall")):
         raise ValueError(f"{spec!r}: status_file and stall go together")
+    if "first_step" in fields:
+        marker = fields["first_step"]
+        if job["stage"] != "run" or job["status_file"] or not marker.startswith("/"):
+            raise ValueError("first_step requires an absolute path and its own run stage")
+        job["status_file"] = marker
+        job["first_step"] = True
     if fields.get("stall"):
         job["stall"] = int(fields["stall"])
     return job
@@ -156,6 +162,9 @@ def events_for(jobs, read, now, backstop, last):
                 events.append((0, job["key"], f"job {job['job']} left its running states: {state}"))
                 continue
             age = ages.get(job["key"])
+            if state and job.get("first_step") and age is not None:
+                events.append((0, job["key"], "post-step marker appeared; verify optimizer and loss"))
+                continue
             if state and job["stall"] is not None and age is not None and age > job["stall"]:
                 events.append((5, job["key"], f"stall rule: {job['status_file']} unchanged for {age} s while {state}"))
             if now >= job["deadline"]:

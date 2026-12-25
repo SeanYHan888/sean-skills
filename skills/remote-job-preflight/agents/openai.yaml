@@ -1,0 +1,4 @@
+interface:
+  display_name: "Remote Job Preflight"
+  short_description: "Check training readiness and first-step evidence"
+  default_prompt: "Use $remote-job-preflight to verify this new training attempt without launching it."

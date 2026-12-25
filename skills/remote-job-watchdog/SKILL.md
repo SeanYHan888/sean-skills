@@ -30,6 +30,11 @@ Operate read-only on the target plane:
 1. Resolve the exact target through its authoritative control plane.
 2. Inspect bounded new scheduler status, logs, artifacts and the Training
    signals from the cursor forward.
+   For a plan declaring offline-v1, follow `../remote-job-preflight/SKILL.md`
+   and the project adapter. While queued check readiness on each observation.
+   Report drift without touching the queue. After allocation keep health
+   UNKNOWN until a post-update marker and finite loss agree. Use the plan's
+   startup deadline to detect stalls. Record delivery failures separately.
 3. Classify the run state: `QUEUED`, `RUNNING`, or a terminal candidate
    (`PASSED`, `FAILED`, `CANCELLED`) once the attempt has left its running
    states.
@@ -151,7 +156,11 @@ Every wake runs `iterate <target-key>`:
    if needed. Under `COMPLETION`, a waiter's exit is only the prompt to
    observe, never evidence of completion:
    - queue stage exited and the job is `RUNNING`: this is the early health
-     check; arm the run stage with a deadline from the start time;
+     check; arm the run stage with a deadline from the start time.
+     For offline-v1 use `first_step=<absolute post-step marker>` and the
+     startup deadline until the first update. A marker wake requires fresh
+     verification via the adapter. After confirmation re-arm the same
+     run-stage waiter without first_step and use its normal deadline;
    - run stage exited on a terminal state: run the exit checks, classify, no
      replacement;
    - run stage exited on its stall rule: classify from the full Training

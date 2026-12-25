@@ -105,7 +105,10 @@ Rules:
 - A signal that cannot be read (SSH down, file not yet created) is not a
   stall. If no signal could be read, health is `UNKNOWN` and the HEALTH line
   says which reads failed.
-- Early in a run, before the first step or checkpoint, only Stage and Log age
+- For offline-v1 the adapter requires a completed update and finite loss.
+  Report initializing with UNKNOWN health until confirmed. A marker wake
+  alone cannot certify progress. On startup timeout report STALLED.
+- For legacy plans, early in a run, before the first step or checkpoint, only Stage and Log age
   apply. Say so on the HEALTH line (`FINE (stage training, log 40 s old; no
   step yet)`).
 - Rate and ETA come from the last measured window (the steps since the

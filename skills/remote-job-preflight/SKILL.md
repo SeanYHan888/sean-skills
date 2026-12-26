@@ -52,6 +52,13 @@ submission, reconcile scheduler and attempt receipts first. Never submit twice.
 
 ## After submission
 
+Keep readiness checks at the consuming phase. For offline GPU training
+record packet and attempt identities, the completed-update marker, expected
+step count, save cadence and a startup deadline measured from allocation.
+Use comparable prior timings for the baseline. Leave it unknown otherwise.
+Recheck account and destination at delivery. A CPU data check proves only
+the inputs it read.
+
 On each existing queued observation recheck mutable requirements using the
 read-only adapter. Report drift promptly. Leave the job and heartbeat intact.
 At allocation verify job and packet identities. Check the first step on the

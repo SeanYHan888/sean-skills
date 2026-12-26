@@ -2,7 +2,8 @@
 name: remote-training-monitor
 description: Plan and coordinate monitoring of long-running training, evaluation, and compute jobs. Use for watching jobs until they finish, a board of every run in a project, approval-gated pipelines, or authorized recovery; route one-shot job checks to Watchdog.
 license: MIT
-compatibility: Requires the five remote training skills from this repository, Python 3 for the bundled scripts, and an agent with filesystem and shell access. Shared writers require Python 3.9+ and POSIX flock. Monitoring also requires background-process or scheduler support.
+metadata:
+  compatibility: Requires the five remote training skills, Python 3.9+, POSIX flock and shell access. Monitoring also requires background-process or scheduler support.
 ---
 
 # Remote Training Monitor
@@ -12,23 +13,26 @@ four sibling skills: Preflight, Watchdog, Phase Gate, and Watch and Fix. If a re
 companion is missing, report the missing path and the collection install command:
 `npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor remote-job-preflight remote-job-watchdog remote-job-phase-gate remote-job-watch-and-fix`.
 
-Every report uses the eight-line shape and the Wording rules in
-`REPORT_FORMAT.md`; every state file the shape in `state.schema.json`. Read
-the "State vocabulary" section of `CONTROL_CONTRACT.md` once per session; read the rest of that file when a
-route enters recovery or a phase gate, or when authority is in question.
+Keep routine updates to one or two lines with job, change, progress and
+next action. Stay quiet on unchanged polls unless asked. Use REPORT_FORMAT.md
+for terminal, decision, failure, recovery and detailed reports. Read the
+state vocabulary in CONTROL_CONTRACT.md once. Load authority details for
+gates, recovery or ambiguity. Read state.schema.json when preparing a write.
 
 ## Single writer, multiple readers
 
 First resolve this skill directory through symlinks (including Magpie) before
 looking up sibling skills. Follow `COORDINATION.md` before any monitoring or
 target write, including a scheduled wake. The same rules apply when called
-through a companion skill. Default to reader. One project controller holds
+through a companion skill. Default to reader. Check unresolved events on monitor start, resume and handoff.
+One project controller holds
 the writer token across Claude Code, Codex and OpenCode. Use controller.py
 for all new plan writes, state, History, heartbeat actions and launches.
 Reader routes never write. Leave pre-existing jobs, plans and waiters on
 their original contract. Do not retrofit active workflows.
 
-For Slurm read `SLURM.md` during planning, approval and launch. Design
+For Slurm read `SLURM.md` and the platform row in `HARNESSES.md` during
+planning, approval and launch. Design
 dependencies within authorized launches. Reconcile every pre-submitted
 child on observation. A dependency never replaces Phase Gate.
 
@@ -43,16 +47,16 @@ plans, attempts, waiters and approvals. Observing a job never authorizes launch.
 
 | Request / verb | Action and references |
 | --- | --- |
-| One-shot job check | Use `../remote-job-watchdog/SKILL.md` for one observation; no plan, state or heartbeat. Answer in the report shape with MONITOR `off (one-shot)`. |
-| `board`, or `status` with no key | Run `python3 <this skill dir>/scripts/board.py <project-dir>`, render in memory, include `## Planned elsewhere` from the project adapter's `planned_source` when one exists (`BOARD_FORMAT.md`), and show the board. No target observation. |
-| `status <key>` | Validate and read `.remote-monitor/<key>/state.json`; report it as a cached block (`REPORT_FORMAT.md`, "status"). No target observation or scheduler call. |
+| One-shot job check | Use `../remote-job-watchdog/SKILL.md` for one observation; no plan, state or heartbeat. Answer briefly with MONITOR `off (one-shot)`. |
+| `board`, or `status` with no key | Run `python3 <this skill dir>/scripts/board.py <project-dir>`, render in memory, include `## Planned elsewhere` from the project adapter's `planned_source` when one exists (`BOARD_FORMAT.md`), and show the board. Show cached receipt coverage and unhandled wakes first. No target observation. |
+| `status <key>` | Validate and read `.remote-monitor/<key>/state.json`; report it as a cached update (`REPORT_FORMAT.md`, "status"). No target observation or scheduler call. |
 | `controller` / `handoff` | Read owner with `who`. Only transfer a managed controller on an explicit request using `COORDINATION.md`. |
 | `plan` | Read `PLAN_FORMAT.md` and the matching section of `ADAPTERS.md`; read or write `.remote-monitor/adapter.md`; discover, write and present the plan with run state `PLANNED` and monitor `OFF (draft)`. Stop before launching or scheduling. |
-| `start` / watch until done | Read `PLAN_FORMAT.md`, `HARNESSES.md` and `../remote-job-watchdog/SKILL.md`. Reuse an existing plan or create one; apply its approval rule; observe; arm one heartbeat (a completion wake where the harness supports one, an interval timer otherwise); report. Several runs: one plan and state per key, one shared waiter. |
-| `iterate <key>` | Follow Watchdog's Iteration, including the state validation, the no-op guard and the plan reload before observation. Never re-plan or add a heartbeat; arm a waiter only as Iteration allows. |
+| `start` / watch until done | Read `PLAN_FORMAT.md`, `HARNESSES.md` and `../remote-job-watchdog/SKILL.md`. Reuse an existing plan or create one; apply its approval rule; observe; arm one heartbeat (a completion wake where the harness supports one, an interval timer otherwise); report. Keep one plan and state per key. Apply the platform's grouping rules. |
+| `iterate <key>` | For a shared timer read the platform row in `HARNESSES.md` first. Follow Watchdog's Iteration, including the state validation, the no-op guard and the plan reload before observation. Never re-plan or add a heartbeat; arm a waiter only as Iteration allows. |
 | `approve <key> <phase or revision>` | Read the plan and `../remote-job-phase-gate/SKILL.md`; record matching user approval. Continue an approved pending start or phase launch, then resume the same heartbeat. |
-| `stop <key>` | Set the monitor `OFF (stopped)`, pause the heartbeat (`HARNESSES.md`), acknowledge in one line. The job is untouched. |
-| `wake <key>` / `sleep <key>` | `INTERVAL` heartbeats only: change the cadence on the existing heartbeat (Watchdog's Cadence; `HARNESSES.md`). Nothing else changes. A `COMPLETION` heartbeat has no cadence: say so in one line and offer `iterate <key>` for an observation now. |
+| `stop <key>` | Set the monitor `OFF (stopped)`, detach this key and pause only an unused heartbeat (`HARNESSES.md`), acknowledge in one line. The job is untouched. |
+| `wake <key>` / `sleep <key>` | `INTERVAL` heartbeats only: update the requested cadence on the existing heartbeat under the grouping rules in `HARNESSES.md`. Nothing else changes. A `COMPLETION` heartbeat has no cadence: say so in one line and offer `iterate <key>` for an observation now. |
 
 A missing plan or state for a keyed command is a concise diagnostic naming the
 expected path and execution directory. A state file the validator rejects is
@@ -87,6 +91,6 @@ rendered board. Only the writer may cache the board. `plan` ends with the writte
 gaps. `start` ends only after the plan and approval requirements are satisfied
 and the heartbeat is verified and recorded, or a concrete scheduling or
 approval blocker is reported. An iteration records its observation in
-`state.json` and one History line, reports in the eight-line shape, and either
+`state.json` and one History line on change, reports material changes, and either
 leaves the monitor `WATCHING`, transfers to authorized recovery, or sets it
 `WAITING` or `OFF` with the reason.

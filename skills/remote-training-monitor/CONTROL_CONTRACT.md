@@ -4,8 +4,9 @@ The shared vocabulary and authority rules for every monitor. `REPORT_FORMAT.md`
 says how an observation is reported, `PLAN_FORMAT.md` where plan and state
 live, `HARNESSES.md` how the heartbeat is armed.
 
-A **heartbeat** is the single wake mechanism for one Target Key: a completion
-waiter or an interval timer. Every wake runs `iterate <target-key>` and reads
+Each Target Key has one **heartbeat**. Platform rules in HARNESSES.md
+allow sharing. Use a completion waiter or an interval timer. Every wake
+runs `iterate <target-key>` for its active keys and reads
 `state.json` before observing.
 
 ## Coordination
@@ -47,12 +48,11 @@ passes the same way; the run as a whole is `PASSED` only after the final phase.
 Only while `RUNNING`; `null` otherwise. Computed from the Training signals in
 `ADAPTERS.md`, never from a feeling about the logs:
 
-- `FINE`: every measured signal inside its fine band.
-- `SLOW`: a signal in its slow band (throughput down, a checkpoint missed).
-- `STALLED`: a signal past its stalled threshold (stage unchanged, no new
-  step, log silent) while the control plane still says running.
-- `UNKNOWN`: the signals could not be read (dropped SSH, missing files). Say
-  which.
+- `FINE` means verified progress in the current phase.
+- `SLOW` means sustained throughput loss or a missed milestone.
+- `STALLED` requires verified phase-specific evidence such as a confirmed
+  progress timeout or nonfinite training loss. Quiet logs alone are insufficient.
+- `UNKNOWN` means insufficient evidence. State what is missing.
 
 ### Monitor
 
@@ -151,7 +151,7 @@ session watches share one waiter, recorded as each key's heartbeat with
    queue waiter watched, or a job still running after its waiter exited gets
    one replacement waiter, recorded as the same heartbeat. Never run two
    waiters for one Target Key, or two waiters in one session.
-4. Pause it for `PASSED`, `CANCELLED`, `WAITING`, a user request to stop
+4. Detach the key (pause only when no other key depends on the heartbeat) for `PASSED`, `CANCELLED`, `WAITING`, a user request to stop
    monitoring, or a `FAILED` state not transferred to an authorized recovery
    loop. Set the monitor field first, so a wake that still fires is a no-op
    wake. A waiter that has already exited needs no pause; a live one is
@@ -161,10 +161,9 @@ session watches share one waiter, recorded as each key's heartbeat with
 
 ## Reports
 
-Every wake, terminal classification, gate and recovery outcome produces one
-report in the shape of `REPORT_FORMAT.md`, appends one History line, and
-pauses or explicitly transfers the heartbeat. A report names the state
-directory as preserved evidence.
+Use REPORT_FORMAT.md. Record meaningful changes and heartbeat transitions
+in History. Keep unchanged polls quiet. Only a writer updates state.
+Detailed reports include the state directory and relevant evidence.
 
 - `PASSED`: every exit check with its value, artifact identities, elapsed
   duration, next action.

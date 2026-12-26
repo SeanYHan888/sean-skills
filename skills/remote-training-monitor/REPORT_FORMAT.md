@@ -1,11 +1,14 @@
 # Report Format
 
-Every report a monitor produces has the same shape, whether it is a wake
-report, a terminal report, a gate, a recovery outcome or a cached `status`
-answer. The shape is eight labelled lines in a fixed order, a horizontal rule,
-and at most twelve lines of evidence. Only a controller recording a monitoring event appends a History line.
-Reader reports never write.
-A reader who knows the shape finds STATE and NEXT without searching.
+Routine starts, healthy progress, one-shot and cached checks take one or
+two lines. Include job, meaningful change, measured progress and next action.
+Mark cached data with last_observed and name gaps in coverage. A start
+also states wake mode and durability. Keep unchanged wakes silent unless
+periodic updates were requested. Queue estimates and priority belong in
+updates only when useful or changed.
+
+Use the full block for failures, stalled runs, decisions, gates, recovery,
+terminal outcomes or explicit detail. Only a writer records History.
 
 ## The eight lines
 
@@ -42,33 +45,14 @@ Rules:
 
 ## Wording
 
-The reader is deciding whether to act, often on a phone. When the `unslop`
-skill is installed, run every report through it. Without it, these rules,
-cited by unslop's rule ids, cover a report:
-
-- Whole sentences on CHANGED, NEXT and every evidence line, with their
-  articles and verbs. Spell out arrows and shorthand: "then", "because",
-  "needs", not `→` or `->`. The `·` separator on RUN, PROGRESS and MONITOR is
-  the one exception. (33)
-- Name the actor. "checks ran at 07:20Z", not "checks were run"; NEXT says who
-  does the action. (29)
-- A value, not an adjective. "1.9 step/s, down from 2.4", not "slower"; "no
-  step for 12 min", not "appears stalled". HEALTH names the signal that
-  decided it and its value. (27, 30)
-- Plain words. "use", "start", "wait", "fail", not "leverage", "surface",
-  "harness" as a metaphor, "north star". (7, 26, 31)
-- No metaphor or flourish. A job does not "limp" or "hum along"; it runs at a
-  rate. (32)
-- No commentary. No "good news", "unfortunately", "as expected", no
-  exclamation marks, no "let me know". (20, 22, 24)
-- Straight quotes. No em dashes in prose; the `—` placeholder on an empty line
-  is a glyph, not punctuation. (13, 19)
+Name the actor, actual measurement and threshold. Distinguish the training
+outcome from delivery, identify missing evidence and state the next action.
+Keep waiting estimates in the scheduler's terms and never expose secrets.
 
 ## Per situation
 
-- **QUEUED wake.** STATE carries the queue position, the priority and the
-  scheduler's start estimate (`PENDING Priority · sprio 474 · est. start
-  22:22 ET`). PROGRESS and HEALTH are `—`.
+- **QUEUED.** Give the wait reason and any meaningful estimate change.
+
 - **RUNNING, FINE.** PROGRESS has the rate and ETA from the Training signals.
   CHANGED names the step range since the last report.
 - **RUNNING, SLOW or STALLED.** HEALTH names the signal and the threshold it
@@ -96,7 +80,7 @@ cited by unslop's rule ids, cover a report:
 
 ## History line
 
-Each report appends one line to the plan's History. The block itself is never
+A writer appends one line per material change to History. The block itself is never
 appended.
 
 ```text

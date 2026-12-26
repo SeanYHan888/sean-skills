@@ -2,7 +2,8 @@
 name: remote-job-watch-and-fix
 description: Diagnose and automatically repair low-risk local or remote training failures within a pre-authorized envelope, while gating high-risk changes.
 license: MIT
-compatibility: Requires the complete five-skill Remote Training Monitor collection and an agent with filesystem and shell access.
+metadata:
+  compatibility: Requires the complete five-skill Remote Training Monitor collection and an agent with filesystem and shell access.
 ---
 
 # Remote Job Watch and Fix
@@ -52,6 +53,17 @@ the specific proposed action.
 
 This classification is based on preserved invariants, reversibility,
 provenance, cost and authority, not on a fixed list of error strings.
+
+## Delivery and stale events
+
+Before acting, reconcile unhandled wake receipts and every submitted child.
+A stale wake never renews permission. Verify the scheduler and phase evidence
+before acting on missing telemetry, long checkpoints or quiet logs.
+For offline-v1 keep a passed training result intact. Check original sync,
+the separate recovery job, verified.json and the model and log revisions
+with the project verifier. Show recovered delivery alongside its original
+failure. Only a separately authorized CPU action may repair delivery.
+Missing proof leaves delivery unresolved. Never repeat GPU training for it.
 
 ## Recovery loop
 

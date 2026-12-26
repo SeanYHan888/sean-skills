@@ -84,11 +84,16 @@ named `run` when there is no multi-phase workflow. Ask only for missing
 information needed to identify the target, define success or establish
 authority. Use `PLAN_EXAMPLES.md` when an example would clarify the format.
 
-**Exit checks are copied, never pointed at.** When the project has an
-approval artifact that lists them (a frozen packet, a spec), the Phases table
-carries every check verbatim, one per line, with the artifact's path and hash
-beside the table. A plan whose exit checks read "see packet" cannot answer
-"what are we checking for" and is not a Run Plan.
+**Shared exit checks.** Use the frozen packet itself as the immutable list
+for related runs. Record its path, independently approved file SHA-256,
+JSON field and all applicable one-based check IDs in each plan. Expand once
+per packet per observation with
+`python3 scripts/checklist.py PACKET APPROVED_SHA --field packet_body.exit_checks_per_run`.
+Present the expanded text at planning and keep outcomes per attempt in cursor.
+Document why an item does not apply. Account for every item. Stop on drift,
+missing items or an unreadable packet. A bare link is insufficient. When
+the source has no machine-readable list, include the exact checks inline.
+Keep existing plans unchanged.
 
 **Approval source.** When the project approves work with its own artifact, the
 plan's Approvals section records that artifact's path, its hash and the user's
@@ -133,7 +138,7 @@ created: 2026-09-04T12:00:00Z
 
 | # | Phase | Entry condition | Exit checks | Expected artifacts | Launch action |
 | --- | --- | --- | --- | --- | --- |
-| 1 | train | ... | one check per line, verbatim from the approval artifact when one exists | ... | already running / exact command |
+| 1 | train | ... | verified shared checklist and IDs or inline checks | ... | already running / exact command |
 
 ## Monitoring Contract
 

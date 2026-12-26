@@ -87,44 +87,33 @@ conditional and archive children before classifying the workflow.
 
 ## Training signals
 
-Health is computed, not felt. On every `RUNNING` Observation measure the
-signals the plan names, write the numbers into `state.json` (`progress`) and
-classify with the bands below. The plan may tighten or loosen a band in its
-Monitoring Contract; the defaults are:
+Use phase evidence in the project adapter. For existing plans honor the original
+thresholds and approvals. For new plans use these defaults.
 
-| Signal | Typical source | `FINE` | `SLOW` | `STALLED` |
-| --- | --- | --- | --- | --- |
-| Stage | application status file (`run.json` `status.stage`), phase marker | advances as planned | — | unchanged 15 min while the control plane says running |
-| Step rate and ETA | tracker metrics per step, optimizer log, progress bar in StdErr | within 20% of the plan's estimate | 20–50% under it | no new step in twice the expected step interval, at least 10 min |
-| Loss or objective | tracker metrics, metrics file | finite and moving | flat for 50 steps | NaN or inf in any logged value |
-| Checkpoints | `checkpoint-*/` or `ckpt/step-*/` mtimes | on the declared cadence | one missed | two missed |
-| Log age | StdErr or main log mtime against now | under 5 min | 5–15 min | over 15 min |
-| Restarts | pod or container restart count, requeue count | 0 | 1 | climbing |
+| Phase | Evidence and action |
+| --- | --- |
+| Queued | Reason and changed scheduler estimates. Show priority only when useful. DependencyNeverSatisfied needs a parent check. No training health while queued or suspended. |
+| Starting | Verify allocation, current attempt and post-update marker with finite loss. Until confirmed use UNKNOWN. After the startup deadline (offline-v1 defaults to 15 min from allocation) verify an actual lack of progress before STALLED. |
+| Training | Use completed steps and measured loss. Confirm no progress across observations and a fresh RUNNING lookup before STALLED (default 10 min). Nonfinite loss needs immediate investigation. Log age, unchanged stage, flat loss, inactive controller and missing telemetry alone never prove a stall. |
+| Saving | Use the declared save interval, artifact progress and a measured save budget. Escalate a missed required save for verification. Keep a bounded deadline. |
+| Finalizing | At the target step check the final checkpoint, fresh load, exit checks and accounting. Switch to the phase deadline. Never wait for an extra update. |
+| Delivery | Track each dependent job and the individual model, log, privacy and tracker receipts. Use adapter-specific recovery proof. Preserve the original outcome. |
 
-Rules:
+On missing, stale or contradictory evidence use UNKNOWN and name the gap.
+For non-training work use the phase's own progress counter and deadline.
+Record phase as progress.stage, step, total_steps, rate and ETA in progress,
+and decision evidence, packet_sha256 and delivery status in cursor.
 
-- The worst measured signal decides: one `STALLED` signal makes health
-  `STALLED`; otherwise one `SLOW` signal makes it `SLOW`; otherwise `FINE`.
-- A signal that cannot be read (SSH down, file not yet created) is not a
-  stall. If no signal could be read, health is `UNKNOWN` and the HEALTH line
-  says which reads failed.
-- For offline-v1 the adapter requires a completed update and finite loss.
-  Report initializing with UNKNOWN health until confirmed. A marker wake
-  alone cannot certify progress. On startup timeout report STALLED.
-- For legacy plans, early in a run, before the first step or checkpoint, only Stage and Log age
-  apply. Say so on the HEALTH line (`FINE (stage training, log 40 s old; no
-  step yet)`).
-- Rate and ETA come from the last measured window (the steps since the
-  previous Observation, or the last 50 steps), not from the whole run, and the
-  PROGRESS line names the basis when it is weak.
-- A `STALLED` or `SLOW` classification follows the recovery policy in
-  `CONTROL_CONTRACT.md`. The signal, its value and the threshold go on the
-  HEALTH line.
-
-### Queue signals (`QUEUED`)
-
-While the control plane holds the job, the STATE line carries the reason it
-is waiting, its priority relative to the jobs ahead of it, and the scheduler's
-own start estimate when there is one. These are not health; they are what the
-user wants to know while nothing runs. A job whose start estimate keeps moving
-later is reported as such, with the two most recent estimates.
+For optimizer trajectories use `python3 scripts/progress.py < snapshot.json`
+on already verified evidence. Supply JSON with step, total, age (seconds
+since the last completed update) and rows ending at step. Each row has
+optimizer_step, training_loss and seconds_since_previous_optimizer_boundary.
+Pass phase, startup_age, startup_limit, stall and confirmed when known.
+Only set confirmed after a fresh check of the same running attempt.
+Use a bounded contiguous tail covering at least 50 steps and recent saves.
+Use baseline in seconds per step from comparable healthy history or an earlier
+stable window. A median rate more than 20% below baseline is SLOW.
+Pass save_every and optional save_cost in seconds to estimate remaining time
+including periodic saves. Report final validation and delivery separately.
+A missing baseline disables speed alarms. Raw timing spikes still count
+towards elapsed time. The helper never certifies success.

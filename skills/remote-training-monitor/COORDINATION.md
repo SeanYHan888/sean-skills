@@ -78,6 +78,11 @@ monitor_control check
   attempt identifier for all clients. The exclusive reservation survives
   crashes, command failures and handoffs. A missing response requires
   reconciliation. Never clear a reservation or mint an ID to bypass one.
+- New managed Slurm completion waiters use the per-key wake journal in
+  HARNESSES.md. The waiter may invoke controller detect with its original
+  writer credential. A spent waiter has no remaining coverage. Reconcile
+  every entry before advancing or replacing it. Only the current writer
+  may acknowledge a saved observation, including after verified handoff.
 - For client-native heartbeat tools that cannot run under the shell lock,
   reserve a unique operation with `monitor_control begin "$OP"`, call the
   tool once, verify its outcome and use `monitor_control end "$OP"`.

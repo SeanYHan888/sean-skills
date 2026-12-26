@@ -27,9 +27,14 @@ report it as unknown.
 | Runtime | Heartbeat guidance |
 | --- | --- |
 | Claude Code | Completion wake. Run the waiter as one background shell command (background Bash, or the Monitor tool); the session is re-invoked when it exits. One waiter per session covers every watched key. Arm no scheduled wakeup, cron or loop beside it. The waiter is session-bound. For a requested `INTERVAL`, inspect the exposed scheduling tool's lifetime and limits, use durable routines only if explicitly supported, and treat session-only cron/wakeups as session-bound. |
-| Codex desktop | No completion wake. Use the current task's heartbeat at Watchdog's Cadence by default. Use a standalone scheduled task only when explicitly requested. Inspect the automation tool for supported creation, update and pause fields. |
+| Codex desktop | For Slurm planning, start, grouped ticks and member changes read [the Codex adapter](harnesses/codex/GUIDE.md). Use its DAG-first fallback only without a verified completion callback. It replaces per-key timer handling. For other targets follow verified runtime capabilities and scheduling instructions. |
 | OpenCode | Check the actual session tools for completion callbacks. Otherwise use a verified timer or bounded foreground wait. Report session limits. Slurm dependencies continue independently. |
 | CLI, IDE or other runtime | Completion wake when the runtime re-invokes the agent on a background command's exit. Otherwise use an available scheduler or bounded session wait. Without a durable mechanism, explain the limitation and provide an operator-managed scheduling option if needed. |
+
+Platform grouping rules apply to every timer change. For shared intervals,
+iterate each active member using the same scheduler snapshot. Stopping,
+waiting or finishing detaches that key. Pause only after checking the
+remaining membership. Keep the existing timer for survivors.
 
 ## Completion wake
 
@@ -77,12 +82,12 @@ counting from the job's **start time**, never from submission.
   the MONITOR line as the backstop.
 - **Phase exit.** When the current phase ends without its job terminating, add
   the appearance of that phase's exit artifact as an exit condition.
-- **Stall rule.** When the plan declares stall evidence that shell can test
-  (the Training signals' Stage or Log age: a status file or log unmodified for
-  N minutes while the job runs), the waiter exits on it with its own exit
-  code, so a hang is noticed in N minutes instead of at the deadline. Put the
-  rule in the waiter whenever the plan has one. Without one, say that a hang is
-  noticed only at the deadline.
+- **Stall rule.** Only use a marker that advances on completed work.
+  For offline-v1 use first_step with the full optimizer_completed.json path
+  and a startup deadline. After a verified update switch to status_file
+  on that marker and stall=600 unless the plan overrides it. Never use
+  run.json or stderr age alone. Recheck phase, step and scheduler before
+  classifying. Switch to a finalization deadline at max_steps.
 - **Poll interval.** One to five minutes.
 - **Output.** Print the exit reason and the last state read. Distinct exit
   codes: 0 terminal state read, 3 deadline, 5 stall rule.
@@ -103,13 +108,44 @@ python3 <this skill dir>/scripts/slurm_waiter.py --host <host> \
   'key=<target-key>,job=<job_id>,stage=run,deadline=<start + limit + margin, ISO 8601 UTC>,status_file=<remote path>,stall=<seconds>'
 ```
 
-`status_file` and `stall` appear only when the plan has a stall rule.
-`--poll` (seconds, default 180) and `--backstop-hours` (default 24) take the
-plan's figures; `--log <file>` appends one line per poll for a user who asks
-how the wait is going. Exit codes: 0 a job left the queue or its running
-states, 5 a stall rule, 3 a run-stage deadline, 4 the queue backstop, 2 a
-usage error. When one poll has several events, the lowest-ranked code in that
-order wins and every event is printed.
+Use --poll (default 180 seconds) and --backstop-hours (default 24)
+from the plan. Optional --log records changes, errors and recovery, with
+FILE.latest for poll count and last successful probes. --debug-polls
+keeps every poll. Use a private diagnostics path outside managed state.
+Exit 0 means a transition or first marker, 6 a blocked dependency or
+return to queue, 5 a possible stall, 3 a deadline, 4 a queue backstop,
+2 usage error and 7 a failed wake receipt. Verify all keys on every exit.
+
+### Durable evidence for new managed Slurm completion waiters
+
+1. Before arming, choose a fresh wake identifier W for this one waiter.
+   Bind cursor.wake_id=W and cursor.packet_sha256 on each covered state
+   via controller save, preserving verified job and attempt IDs. Never reuse W.
+   During initial setup keep the monitor OFF (draft) until verified.
+2. Launch the single waiter with the options above plus --project "$P"
+   and --wake "$W". Pass MONITOR_TOKEN from the private token file in the
+   waiter environment only. The waiter removes it before spawning SSH.
+   It acquires the writer lock only via controller detect at exit. Record
+   the actual harness heartbeat ID and covers after verification. If it
+   exited immediately, reconcile the receipt before reporting WATCHING.
+3. Read the board on wake, resume and handoff. A local .remote-monitor/.control/wake-W.json
+   records detection time, generation and all covered attempts, including
+   siblings whose waiter was spent. Empty codes mean sibling coverage
+   ended. Missing receipts or exit 7 require a read-only reconciliation.
+   Never infer delivery, terminal state or permission from an event.
+4. For each unmatched entry, the current writer verifies plan, revision,
+   attempt, job, prior heartbeat and fresh evidence. For active keys save
+   the observation, setting last_observed in UTC and cursor.observed_wake=W.
+   Keep cursor.wake_id unchanged through acknowledgment.
+   Then run `monitor_control ack "$W" "$KEY"` before advancing an attempt.
+   Only processed keys leave the pending list. Record handling separately
+   from user notification. Preserve stopped keys and stale wake no-ops.
+   Never repeat a launch or repair in response to a pending receipt.
+   Reconcile outstanding keys before arming one replacement.
+5. A receipt survives a session exit after detection. A dead waiter cannot
+   record future changes. If reliable re-invocation is unavailable, state
+   the limitation and use one supported durable timer when authorized.
+   Existing waiters and interval monitors keep their original contracts.
 
 Other control planes follow the same two shapes and three rules, using the
 lifecycle and accounting commands from their section of `ADAPTERS.md`.

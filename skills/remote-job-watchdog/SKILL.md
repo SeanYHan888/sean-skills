@@ -2,7 +2,8 @@
 name: remote-job-watchdog
 description: Observe an existing training or compute job and report progress, health, and completion. Use for one-shot job checks or read-only monitoring until a job finishes.
 license: MIT
-compatibility: Requires the complete five-skill Remote Training Monitor collection and an agent with filesystem and shell access.
+metadata:
+  compatibility: Requires the complete five-skill Remote Training Monitor collection and an agent with filesystem and shell access.
 ---
 
 # Remote Job Watchdog
@@ -18,7 +19,7 @@ separate from monitoring-plane control.
 For observation, read the matching control-plane section and "Training
 signals" in `../remote-training-monitor/ADAPTERS.md`, and the project's
 `.remote-monitor/adapter.md` when it exists. For the state vocabulary read
-`../remote-training-monitor/CONTROL_CONTRACT.md`; for the report shape
+`../remote-training-monitor/CONTROL_CONTRACT.md`; for detailed outcomes only, read
 `../remote-training-monitor/REPORT_FORMAT.md`. For monitor setup use the
 router's `start` route and `../remote-training-monitor/PLAN_FORMAT.md`. Read
 `../remote-training-monitor/HARNESSES.md` only when managing the heartbeat.
@@ -43,7 +44,7 @@ Operate read-only on the target plane:
 3. Classify the run state: `QUEUED`, `RUNNING`, or a terminal candidate
    (`PASSED`, `FAILED`, `CANCELLED`) once the attempt has left its running
    states.
-4. While `RUNNING`, compute health from the signals: `FINE`, `SLOW`,
+4. While `RUNNING`, use the phase rules and scripts/progress.py in the monitor skill. Compute health from the signals: `FINE`, `SLOW`,
    `STALLED` or `UNKNOWN`, with the deciding signal and its value.
 5. A terminal candidate becomes `PASSED` only when every exit check of the
    phase passes; a live PID, scheduler label or noisy log alone is not
@@ -61,7 +62,7 @@ Operate only on the monitoring plane:
 
 1. Write `run_state`, `since` (when the state changed), `health`, `progress`,
    `checks`, `next_action`, the cursor and `last_observed` to `state.json`;
-   validate it with `scripts/validate_state.py` before saving. Append one
+   validate it with `scripts/validate_state.py` before saving. On material change append one
    History line in the report's History-line shape.
 2. Create, update, reactivate or pause the one heartbeat for the Target Key,
    using the available background or scheduling mechanism. Record its id in
@@ -69,11 +70,11 @@ Operate only on the monitoring plane:
    `COMPLETION` every key the session watches shares one waiter, recorded
    with `covers` (`../remote-training-monitor/HARNESSES.md`, "Several runs,
    one waiter").
-3. Report in the eight-line shape, worded per its Wording rules. Report
-   every wake that changes the run
-   state, health or checks, every start, and every required action; a wake
-   that changes nothing under `INTERVAL` is one line unless periodic reports
-   were requested.
+3. Give one or two lines for routine changes. Stay quiet on unchanged wakes
+   unless requested. Use the detailed report for decisions, failures,
+   terminal results and requested detail. On managed Slurm completion
+   wakes follow HARNESSES.md to save and acknowledge each covered key
+   before moving to another attempt. Surface unhandled events on resume.
 4. Set the monitor field before pausing, so a wake that still fires is a
    no-op wake.
 
@@ -89,7 +90,7 @@ chooses one and records it in the Monitoring Contract and the heartbeat:
   shell and wakes the agent when there is something to verify. It has two
   stages (`HARNESSES.md`): the queue stage exits when the job starts, the run
   stage when the attempt leaves its running states, a stall rule fires, or the
-  deadline passes. A long job costs two or three agent turns. One waiter
+  deadline passes. One waiter
   covers every run the session watches; for Slurm it is the bundled
   `scripts/slurm_waiter.py`. Use it whenever
   the harness re-invokes the agent when a background command exits, as Claude
@@ -105,6 +106,11 @@ as weak. `COMPLETION` sets the run-stage deadline from the time limit;
 `INTERVAL` chooses the Cadence from the estimate.
 
 ### Cadence (`INTERVAL` only)
+
+Apply the selected HARNESSES.md interval adapter before timer operations.
+For a grouped wake, reuse the scheduler snapshot, verify each member
+independently and update the timer once after all iterations. Pausing
+a member detaches only that member. Preserve ongoing sibling coverage.
 
 1. Choose the cadence, unless the user names one:
    - `ACTIVE` (10 min) when about an hour or less remains, the job is
@@ -166,6 +172,10 @@ Every wake runs `iterate <target-key>`:
      startup deadline until the first update. A marker wake requires fresh
      verification via the adapter. After confirmation re-arm the same
      run-stage waiter without first_step and use its normal deadline;
+   - dependency blocked or returned to queue: verify the parent, identity
+     and prior allocation. Report the blocker without changing Slurm.
+     Re-establish queue monitoring only after reconciliation. Avoid
+     immediate rearming on an unchanged impossible dependency;
    - run stage exited on a terminal state: run the exit checks, classify, no
      replacement;
    - run stage exited on its stall rule: classify from the full Training
@@ -177,7 +187,7 @@ Every wake runs `iterate <target-key>`:
    - a wake that arrives while the recorded waiter is still alive, such as an
      `iterate` the user asked for, arms nothing;
    - a shared waiter exited: run this Iteration for each key the exit names,
-     then arm one replacement over every covered key still `WATCHING`, each in
+     reconcile and acknowledge all spent siblings, then arm one replacement over every covered key still `WATCHING`, each in
      its current stage, recorded in each of their state files.
 5. For `FAILED`, or health `STALLED`, or `SLOW` with an action the plan
    names:
@@ -187,6 +197,8 @@ Every wake runs `iterate <target-key>`:
      incident to **Remote Job Watch and Fix**, which runs the Recovery Risk
      Judge before acting.
 6. For terminal states or a phase exit, apply the contract's Reports section.
+   For submitted DAGs, retain the parent outcome and observe outstanding
+   children before declaring the workflow finished or pausing coverage.
 
 Classify `CANCELLED` only when authoritative evidence shows the job or phase
 was intentionally stopped at the user's request without a failure. Timeout,

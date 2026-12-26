@@ -2,7 +2,8 @@
 name: remote-job-phase-gate
 description: Monitor a multi-phase job, verify each phase, and launch only the exact named next phase after explicit matching approval.
 license: MIT
-compatibility: Requires the complete five-skill Remote Training Monitor collection and an agent with filesystem and shell access.
+metadata:
+  compatibility: Requires the complete five-skill Remote Training Monitor collection and an agent with filesystem and shell access.
 ---
 
 # Remote Job Phase Gate
@@ -62,7 +63,12 @@ their evidence before advancing. A claim with no receipt blocks replay.
 
 ## Per-phase loop
 
-1. Run Remote Job Watchdog for only the current phase.
+1. Run Remote Job Watchdog for the current phase and its submitted children.
+   Expand the packet-bound checklist per PLAN_FORMAT.md, record per-attempt
+   results and block on drift. Preserve training and delivery independently.
+   An uploaded log alone cannot pass a model gate. Before advancing, verify
+   any separate recovery against the original attempt and both revisions.
+   Acknowledge spent wakes after saving the observed outcome.
 2. When its exit checks pass, create a compact Gate Packet: phase name,
    evidence, artifact identities, checks run, failures or exclusions, exact
    next phase, exact launch action, resource impact and packet hash.
@@ -93,7 +99,7 @@ without the appropriate authorization.
 
 ## Phase reports
 
-Every report uses the eight-line shape in
+Gate decisions and phase outcomes use the detailed shape in
 `../remote-training-monitor/REPORT_FORMAT.md`.
 
 - On non-final phase completion, STATE reads `PHASE n PASSED`, NEXT reads

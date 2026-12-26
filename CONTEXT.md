@@ -11,7 +11,7 @@ The single document, written before recurring monitoring starts, that describes 
 _Avoid_: plan (unqualified), training plan, spec
 
 **Phase Plan**:
-The section of a Run Plan listing each phase of the pipeline with its entry condition, exit checks, expected artifacts, and launch action. Exit checks are written out in full; a pointer to another file is not an exit check.
+The section of a Run Plan listing each phase of the pipeline with its entry condition, exit checks, expected artifacts, and launch action. Exit checks are inline or expanded from a hash-bound shared list with per-attempt results.
 _Avoid_: phase contract, pipeline, workflow
 
 **Monitoring Contract**:
@@ -107,7 +107,7 @@ One read-only inspection of the target that yields run state, health, progress, 
 _Avoid_: check, poll, tick
 
 **Report**:
-The eight-line block (`RUN`, `STATE`, `PROGRESS`, `CHECKS`, `HEALTH`, `CHANGED`, `MONITOR`, `NEXT`) plus bounded evidence that every wake, outcome, gate and recovery produces, in `REPORT_FORMAT.md`. One run per Report.
+A brief update for routine changes or a detailed eight-line block for decisions, failures and outcomes, defined in `REPORT_FORMAT.md`.
 _Avoid_: update, summary, status message
 
 **History Line**:

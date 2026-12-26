@@ -25,14 +25,21 @@ Lookup rules:
 
 Exit codes (the first event of a poll decides, in this order of priority):
     0  a job left the queue or its running states
+    6  impossible dependency or run returned to the queue
     5  a stall rule fired
     3  a run-stage deadline passed
     4  the queue backstop passed
+    7  wake receipt failed, reconcile manually
     2  usage error
 The output names every event's key, then lists the last read of every job.
 """
 
 import argparse
+import json
+import math
+import os
+from pathlib import Path
+import tempfile
 import re
 import shlex
 import subprocess
@@ -43,7 +50,7 @@ from datetime import datetime, timedelta, timezone
 QUEUE_STATES = {"PENDING", "REQUEUED", "REQUEUE_HOLD", "REQUEUE_FED", "CONFIGURING"}
 RUN_STATES = {"PENDING", "CONFIGURING", "RUNNING", "COMPLETING", "REQUEUED", "REQUEUE_HOLD",
               "REQUEUE_FED", "RESIZING", "SUSPENDED", "STAGE_OUT", "SIGNALING"}
-EXIT_PRIORITY = (0, 5, 3, 4)
+EXIT_PRIORITY = (0, 6, 5, 3, 4)
 SENTINEL = "__slurm_waiter_end__"
 
 
@@ -100,6 +107,8 @@ def parse_job(spec):
         job["first_step"] = True
     if fields.get("stall"):
         job["stall"] = int(fields["stall"])
+        if job["stall"] < 1:
+            raise ValueError("stall must be positive")
     return job
 
 
@@ -152,6 +161,10 @@ def events_for(jobs, read, now, backstop, last):
     for job in jobs:
         state = states.get(job["job"], ("", "", ""))[0]
         known = last.get(job["job"], ("",))[0] or "unknown"
+        reason = states.get(job["job"], ("", "", ""))[1]
+        if state in QUEUE_STATES and reason == "DependencyNeverSatisfied":
+            events.append((6, job["key"], "blocked dependency; verify parents"))
+            continue
         if job["stage"] == "queue":
             if state and state not in QUEUE_STATES:
                 events.append((0, job["key"], f"job {job['job']} left the queue: {state}"))
@@ -161,7 +174,10 @@ def events_for(jobs, read, now, backstop, last):
             if state and state not in RUN_STATES:
                 events.append((0, job["key"], f"job {job['job']} left its running states: {state}"))
                 continue
-            age = ages.get(job["key"])
+            if state in QUEUE_STATES:
+                events.append((6, job["key"], "returned to queue; reconcile attempt"))
+                continue
+            age = ages.get(job["key"]) if state == "RUNNING" else None
             if state and job.get("first_step") and age is not None:
                 events.append((0, job["key"], "post-step marker appeared; verify optimizer and loss"))
                 continue
@@ -187,14 +203,70 @@ def report(jobs, last, failed_lookups, events):
     return code
 
 
+class PollLog:
+    """Keep a small timeline and an atomic current snapshot, including failed reads."""
+    def __init__(self, path, verbose=False):
+        self.path = Path(path)
+        self.verbose = verbose
+        self.previous = None
+        self.polls = 0
+        self.last_success = {}
+
+    def record(self, jobs, read, now):
+        self.polls += 1
+        stamp_now = stamp(now)
+        states = read[0] if read else {}
+        snapshot = {}
+        for job in jobs:
+            key = job["key"]
+            state, reason, _ = states.get(job["job"], ("", "", ""))
+            if state:
+                self.last_success[key] = stamp_now
+            snapshot[key] = (state or "UNKNOWN", reason)
+        if snapshot != self.previous or self.verbose:
+            with self.path.open("a") as output:
+                print(stamp_now, json.dumps(snapshot, sort_keys=True), file=output)
+            self.previous = snapshot
+        with tempfile.NamedTemporaryFile("w", dir=self.path.parent, delete=False) as tmp:
+            json.dump(dict(at=stamp_now, polls=self.polls, last_success=self.last_success,
+                           current=snapshot), tmp)
+        os.replace(tmp.name, str(self.path) + ".latest")
+
+
+def persist_wake(args, jobs, events, token):
+    rows = [dict(key=j["key"], job=j["job"],
+                 codes=[code for code, key, _ in events if key == j["key"]]) for j in jobs]
+    cmd = [sys.executable, str(Path(__file__).with_name("controller.py")),
+           args.project, "detect", args.wake]
+    for attempt in range(6):
+        proc = subprocess.run(cmd, input=json.dumps(rows), text=True, capture_output=True,
+                              env=dict(os.environ, MONITOR_TOKEN=token))
+        if not proc.returncode:
+            return True
+        if not any(term in proc.stderr for term in ("temporarily unavailable", "unresolved external action")):
+            break
+        time.sleep(0.2 * (2 ** attempt))
+    print("wake journal unavailable; reconcile manually:", proc.stderr.strip(), file=sys.stderr)
+    return False
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--host", required=True, help="ssh host, or 'local' to run the Slurm commands here")
     parser.add_argument("--poll", type=float, default=180.0, help="seconds between polls (default 180)")
     parser.add_argument("--backstop-hours", type=float, default=24.0, help="queue-stage backstop (default 24)")
-    parser.add_argument("--log", help="append one line per poll to this file")
+    parser.add_argument("--log", help="record changes and update FILE.latest")
+    parser.add_argument("--debug-polls", action="store_true")
+    parser.add_argument("--project", help="managed project for wake receipts")
+    parser.add_argument("--wake", help="unique ID bound in each cursor before arming")
     parser.add_argument("jobs", nargs="+", metavar="JOB")
     args = parser.parse_args(argv)
+    token = os.environ.pop("MONITOR_TOKEN", "")
+    if bool(args.project) != bool(args.wake) or (args.project and not token):
+        parser.error("managed wake requires --project, --wake and controller credentials")
+    if not math.isfinite(args.poll) or args.poll <= 0 or not math.isfinite(args.backstop_hours) or args.backstop_hours < 0:
+        parser.error("invalid poll or backstop")
+    log = PollLog(args.log, args.debug_polls) if args.log else None
     try:
         jobs = [parse_job(spec) for spec in args.jobs]
     except ValueError as exc:
@@ -216,14 +288,17 @@ def main(argv=None):
                 if value[0]:
                     last[jid] = value
         now = utc_now()
-        if args.log:
-            with open(args.log, "a") as handle:
-                summary = "lookup failed" if read is None else " ".join(
-                    f"{j['key']}={last.get(j['job'], ('?',))[0] or '?'}" for j in jobs)
-                handle.write(f"{stamp(now)} {summary}\n")
+        if log:
+            try:
+                log.record(jobs, read, now)
+            except OSError as exc:
+                print("poll log unavailable:", exc, file=sys.stderr)
+                log = None
         events = events_for(jobs, read, now, backstop, last)
         if events:
-            return report(jobs, last, failed, events)
+            written = not args.project or persist_wake(args, jobs, events, token)
+            code = report(jobs, last, failed, events)
+            return code if written else 7
         time.sleep(args.poll)
 
 

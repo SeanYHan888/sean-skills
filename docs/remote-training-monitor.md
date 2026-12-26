@@ -15,9 +15,17 @@ turn. It gives an AI coding agent a structured way to answer questions such as:
 - "Plan this pipeline and stop for my approval between phases."
 - "Watch and fix routine failures within this approved scope."
 
-Every answer has the same shape: an eight-line report (RUN, STATE, PROGRESS,
-CHECKS, HEALTH, CHANGED, MONITOR, NEXT) for one run, or a board of every run
-in the project in lanes.
+Routine changes get one or two lines. Decisions, failures and outcomes
+get a detailed report. The cached board also lists unhandled waiter events
+and uncovered submissions from local receipt snapshots across worktrees.
+
+For an offline regression run, use
+`python3 scripts/replay-monitor.py HISTORY.jsonl --total STEPS --save-every N`.
+Supply one group with the same plan per file. Use --help for the input fields
+and --poll-log for an optional legacy queue log. The comparison counts
+overlapping windows. The online pass starts after warmup and never uses
+future steps. At the final step the monitor switches to verification.
+Replay does not exercise live notifications.
 
 The toolkit supports Slurm, Kubernetes, Docker/Podman, systemd, managed
 training platforms, generic processes, and custom batch systems.
@@ -95,7 +103,7 @@ A run moves through one lifecycle: `PLANNED` → `APPROVED` → `QUEUED` →
 `RUNNING` → `PASSED`, `FAILED` or `CANCELLED`. `PASSED` means the plan's exit
 checks passed, not that the scheduler said COMPLETED. While `RUNNING`, health
 is `FINE`, `SLOW`, `STALLED` or `UNKNOWN`, computed from named training
-signals (stage, step rate and ETA, loss, checkpoints, log age, restarts) with
+phase evidence (completed steps, median speed, loss and checkpoint progress) with
 default bands a plan may adjust. The monitor itself is `WATCHING`,
 `RECOVERING`, `WAITING` on you, or `OFF` with a reason.
 
@@ -164,7 +172,7 @@ Important defaults:
 The shared [control contract](../skills/remote-training-monitor/CONTROL_CONTRACT.md)
 defines the run lifecycle, health, the monitor states and the authority
 planes. The [report format](../skills/remote-training-monitor/REPORT_FORMAT.md)
-fixes the eight-line shape of every report, and the
+defines brief updates and detailed outcomes, and the
 [board format](../skills/remote-training-monitor/BOARD_FORMAT.md) the generated
 page of every run. The [harness guide](../skills/remote-training-monitor/HARNESSES.md)
 selects the waiting mechanism. The [plan format](../skills/remote-training-monitor/PLAN_FORMAT.md)
@@ -299,7 +307,7 @@ sean-skills/
     ├── remote-training-monitor/
     │   ├── SKILL.md                 # Entry points, plan-first, routing
     │   ├── CONTROL_CONTRACT.md      # Run lifecycle, health, monitor, authority
-    │   ├── REPORT_FORMAT.md         # The eight-line report every wake produces
+    │   ├── REPORT_FORMAT.md         # Brief and detailed reports
     │   ├── BOARD_FORMAT.md          # The generated board of every run
     │   ├── HARNESSES.md             # Claude Code vs Codex waiting mechanisms
     │   ├── PLAN_FORMAT.md           # Run Plan, project adapter, state.json

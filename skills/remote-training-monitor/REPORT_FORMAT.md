@@ -3,7 +3,8 @@
 Every report a monitor produces has the same shape, whether it is a wake
 report, a terminal report, a gate, a recovery outcome or a cached `status`
 answer. The shape is eight labelled lines in a fixed order, a horizontal rule,
-and at most twelve lines of evidence. Each report also leaves one History line.
+and at most twelve lines of evidence. Only a controller recording a monitoring event appends a History line.
+Reader reports never write.
 A reader who knows the shape finds STATE and NEXT without searching.
 
 ## The eight lines

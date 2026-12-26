@@ -13,8 +13,9 @@ good as the state files. A monitor that writes `run_name`, `since`,
 `progress`, `checks` and `next_action` on every wake fills its row; one that
 does not gets dashes.
 
-The `board` route runs the script, writes the output to
-`.remote-monitor/BOARD.md`, and shows it. `status` with no key does the same.
+The `board` route and unkeyed `status` show the output in memory.
+Only a controller may refresh the optional `.remote-monitor/BOARD.md`
+cache through the guarded writer in `COORDINATION.md`.
 
 ## Lanes
 

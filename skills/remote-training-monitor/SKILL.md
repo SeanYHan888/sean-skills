@@ -2,7 +2,7 @@
 name: remote-training-monitor
 description: Plan and coordinate monitoring of long-running training, evaluation, and compute jobs. Use for watching jobs until they finish, a board of every run in a project, approval-gated pipelines, or authorized recovery; route one-shot job checks to Watchdog.
 license: MIT
-compatibility: Requires the five remote training skills from this repository, Python 3 for the bundled scripts, and an agent with filesystem and shell access. Monitoring also requires background-process or scheduler support.
+compatibility: Requires the five remote training skills from this repository, Python 3 for the bundled scripts, and an agent with filesystem and shell access. Shared writers require Python 3.9+ and POSIX flock. Monitoring also requires background-process or scheduler support.
 ---
 
 # Remote Training Monitor
@@ -17,6 +17,21 @@ Every report uses the eight-line shape and the Wording rules in
 the "State vocabulary" section of `CONTROL_CONTRACT.md` once per session; read the rest of that file when a
 route enters recovery or a phase gate, or when authority is in question.
 
+## Single writer, multiple readers
+
+First resolve this skill directory through symlinks (including Magpie) before
+looking up sibling skills. Follow `COORDINATION.md` before any monitoring or
+target write, including a scheduled wake. The same rules apply when called
+through a companion skill. Default to reader. One project controller holds
+the writer token across Claude Code, Codex and OpenCode. Use controller.py
+for all new plan writes, state, History, heartbeat actions and launches.
+Reader routes never write. Leave pre-existing jobs, plans and waiters on
+their original contract. Do not retrofit active workflows.
+
+For Slurm read `SLURM.md` during planning, approval and launch. Design
+dependencies within authorized launches. Reconcile every pre-submitted
+child on observation. A dependency never replaces Phase Gate.
+
 ## New training attempts
 
 Read `../remote-job-preflight/SKILL.md` when drafting a new training launch.
@@ -29,8 +44,9 @@ plans, attempts, waiters and approvals. Observing a job never authorizes launch.
 | Request / verb | Action and references |
 | --- | --- |
 | One-shot job check | Use `../remote-job-watchdog/SKILL.md` for one observation; no plan, state or heartbeat. Answer in the report shape with MONITOR `off (one-shot)`. |
-| `board`, or `status` with no key | Run `python3 <this skill dir>/scripts/board.py <project-dir>`, write its output to `.remote-monitor/BOARD.md`, append `## Planned elsewhere` from the project adapter's `planned_source` when one exists (`BOARD_FORMAT.md`), and show the board. No target observation. |
+| `board`, or `status` with no key | Run `python3 <this skill dir>/scripts/board.py <project-dir>`, render in memory, include `## Planned elsewhere` from the project adapter's `planned_source` when one exists (`BOARD_FORMAT.md`), and show the board. No target observation. |
 | `status <key>` | Validate and read `.remote-monitor/<key>/state.json`; report it as a cached block (`REPORT_FORMAT.md`, "status"). No target observation or scheduler call. |
+| `controller` / `handoff` | Read owner with `who`. Only transfer a managed controller on an explicit request using `COORDINATION.md`. |
 | `plan` | Read `PLAN_FORMAT.md` and the matching section of `ADAPTERS.md`; read or write `.remote-monitor/adapter.md`; discover, write and present the plan with run state `PLANNED` and monitor `OFF (draft)`. Stop before launching or scheduling. |
 | `start` / watch until done | Read `PLAN_FORMAT.md`, `HARNESSES.md` and `../remote-job-watchdog/SKILL.md`. Reuse an existing plan or create one; apply its approval rule; observe; arm one heartbeat (a completion wake where the harness supports one, an interval timer otherwise); report. Several runs: one plan and state per key, one shared waiter. |
 | `iterate <key>` | Follow Watchdog's Iteration, including the state validation, the no-op guard and the plan reload before observation. Never re-plan or add a heartbeat; arm a waiter only as Iteration allows. |
@@ -67,7 +83,7 @@ not expand that authority.
 ## Completion
 
 A one-shot check ends with an evidence-backed report. `board` ends with the
-written board. `plan` ends with the written plan and unresolved discovery
+rendered board. Only the writer may cache the board. `plan` ends with the written plan and unresolved discovery
 gaps. `start` ends only after the plan and approval requirements are satisfied
 and the heartbeat is verified and recorded, or a concrete scheduling or
 approval blocker is reported. An iteration records its observation in

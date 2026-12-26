@@ -2,7 +2,7 @@
 
 Part of [sean-skills](../README.md).
 
-Remote Training Monitor is a four-skill toolkit for Claude Code and Codex that
+Remote Training Monitor is a five-skill toolkit for Claude Code, Codex and OpenCode that
 plans, observes, gates, and recovers long-running remote jobs: training runs,
 batch inference, evaluation sweeps, and any pipeline that outlives a chat
 turn. It gives an AI coding agent a structured way to answer questions such as:
@@ -30,15 +30,24 @@ that teaches an agent when to activate a workflow, which evidence to inspect,
 what actions are allowed, and where it must stop for human approval.
 
 `remote-training-monitor` is the user-facing router. It selects and composes
-three companion skills while defaulting ambiguous requests to read-only
+four companion skills while defaulting ambiguous requests to read-only
 observation:
 
 | Skill | Role | Target authority |
 | --- | --- | --- |
 | [`remote-training-monitor`](../skills/remote-training-monitor/) | Detect intent, write the Run Plan, compose the policies | No independent target writes |
+| [`remote-job-preflight`](../skills/remote-job-preflight/) | Verify readiness and optimizer progress | Read-only |
 | [`remote-job-watchdog`](../skills/remote-job-watchdog/) | Observe state, progress, health, logs, and artifacts | Read-only |
 | [`remote-job-phase-gate`](../skills/remote-job-phase-gate/) | Verify phase completion and launch one exact next phase | Matching approval required |
 | [`remote-job-watch-and-fix`](../skills/remote-job-watch-and-fix/) | Diagnose and retry proven low-risk failures | Explicit `auto_low_risk` authorization required |
+
+## Shared control and Slurm
+
+Claude Code, Codex and OpenCode use [one writer per local project](../skills/remote-training-monitor/COORDINATION.md).
+Readers inspect without changing state. A handoff rotates the writer token.
+[Slurm dependencies](../skills/remote-training-monitor/SLURM.md) schedule
+approved children on the cluster. New plans use writer-v1. Existing monitors
+retain their original lifecycle.
 
 ## Plan-first
 
@@ -76,8 +85,7 @@ The router accepts fixed verbs so that a scheduled prompt is unambiguous:
 heartbeat wake runs `iterate`, which validates and reads `state.json` first
 and exits in one line when the monitor is waiting on the user or off. A wake
 never re-plans and never adds a second heartbeat. `status <key>` reports
-cached state with its timestamp; `board` (or `status` with no key) writes and
-shows `.remote-monitor/BOARD.md`, every run in the project in lanes: needs
+cached state with its timestamp; `board` (or `status` with no key) renders the board in memory, every run in the project in lanes: needs
 your decision, running, queued, planned, done, failed. "Monitor while I'm
 away" starts or reuses monitoring; only an explicit request for periodic
 check-ins selects timed wakes. `wake` and `sleep` apply to timed monitors
@@ -195,13 +203,13 @@ Code duplicate copies of the same skills.
 
 ### skills.sh (Codex, Claude Code, and other agents)
 
-Install the complete four-skill toolkit:
+Install the complete five-skill toolkit:
 
 ```bash
-npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor remote-job-watchdog remote-job-phase-gate remote-job-watch-and-fix
+npx skills@latest add SeanYHan888/sean-skills --skill remote-training-monitor remote-job-preflight remote-job-watchdog remote-job-phase-gate remote-job-watch-and-fix
 ```
 
-The router composes the three companion skills and their shared control files,
+The router composes the four companion skills and their shared control files,
 so partial installation is not supported.
 
 The installer lets you choose which supported agents receive the skills. Use

@@ -6,6 +6,11 @@ persistence, execution directory, interval limits and pause/update operations.
 Detection is read-only: never create a timer or waiter as a capability probe.
 An unknown runtime uses only capabilities it actually exposes.
 
+For managed plans first follow `COORDINATION.md`. Only the current writer
+can arm or change the heartbeat. Bind each wake to the owning session,
+controller generation and private token file path. A missing or stale
+binding makes the wake read-only. Do not merge legacy and managed waiters.
+
 ## Selection
 
 Prefer a completion wake. It spends no agent turns while the job runs and
@@ -23,6 +28,7 @@ report it as unknown.
 | --- | --- |
 | Claude Code | Completion wake. Run the waiter as one background shell command (background Bash, or the Monitor tool); the session is re-invoked when it exits. One waiter per session covers every watched key. Arm no scheduled wakeup, cron or loop beside it. The waiter is session-bound. For a requested `INTERVAL`, inspect the exposed scheduling tool's lifetime and limits, use durable routines only if explicitly supported, and treat session-only cron/wakeups as session-bound. |
 | Codex desktop | No completion wake. Use the current task's heartbeat at Watchdog's Cadence by default. Use a standalone scheduled task only when explicitly requested. Inspect the automation tool for supported creation, update and pause fields. |
+| OpenCode | Check the actual session tools for completion callbacks. Otherwise use a verified timer or bounded foreground wait. Report session limits. Slurm dependencies continue independently. |
 | CLI, IDE or other runtime | Completion wake when the runtime re-invokes the agent on a background command's exit. Otherwise use an available scheduler or bounded session wait. Without a durable mechanism, explain the limitation and provide an operator-managed scheduling option if needed. |
 
 ## Completion wake

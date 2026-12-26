@@ -2,10 +2,15 @@
 name: remote-job-watchdog
 description: Observe an existing training or compute job and report progress, health, and completion. Use for one-shot job checks or read-only monitoring until a job finishes.
 license: MIT
-compatibility: Requires the complete four-skill Remote Training Monitor collection and an agent with filesystem and shell access.
+compatibility: Requires the complete five-skill Remote Training Monitor collection and an agent with filesystem and shell access.
 ---
 
 # Remote Job Watchdog
+
+Resolve this skill's real directory before following sibling references.
+Apply `../remote-training-monitor/COORDINATION.md` first for any writes.
+Readers may inspect and report only. Preserve legacy plans and waiters.
+For Slurm dependencies follow `../remote-training-monitor/SLURM.md`.
 
 **Purpose:** provide reliable target updates while keeping target observation
 separate from monitoring-plane control.

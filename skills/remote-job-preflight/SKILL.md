@@ -6,6 +6,11 @@ license: MIT
 
 # Remote Job Preflight
 
+Resolve this skill's real directory before following sibling references.
+Apply `../remote-training-monitor/COORDINATION.md` first for any writes.
+Readers may inspect and report only. Preserve legacy plans and waiters.
+For Slurm dependencies follow `../remote-training-monitor/SLURM.md`.
+
 Preflight may read evidence. It cannot submit, repair, cancel, change credentials,
 create a heartbeat or turn a readiness receipt into user approval.
 

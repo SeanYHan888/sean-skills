@@ -8,6 +8,14 @@ A **heartbeat** is the single wake mechanism for one Target Key: a completion
 waiter or an interval timer. Every wake runs `iterate <target-key>` and reads
 `state.json` before observing.
 
+## Coordination
+
+For writer-v1, apply `COORDINATION.md` before the authority table below.
+All mutating permissions belong only to the current controller. Reader
+observations, board displays and stale wakes have no History or state writes.
+An existing legacy wake retains its original contract. For Slurm use
+`SLURM.md` to distinguish jobs in one approved launch from later phases.
+
 ## State vocabulary
 
 Three fields describe a monitored run. A report shows exactly these three;

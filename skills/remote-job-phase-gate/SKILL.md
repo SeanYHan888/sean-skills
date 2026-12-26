@@ -2,10 +2,15 @@
 name: remote-job-phase-gate
 description: Monitor a multi-phase job, verify each phase, and launch only the exact named next phase after explicit matching approval.
 license: MIT
-compatibility: Requires the complete four-skill Remote Training Monitor collection and an agent with filesystem and shell access.
+compatibility: Requires the complete five-skill Remote Training Monitor collection and an agent with filesystem and shell access.
 ---
 
 # Remote Job Phase Gate
+
+Resolve this skill's real directory before following sibling references.
+Apply `../remote-training-monitor/COORDINATION.md` first for any writes.
+Readers may inspect and report only. Preserve legacy plans and waiters.
+For Slurm dependencies follow `../remote-training-monitor/SLURM.md`.
 
 **Purpose:** turn a multi-step remote job into a sequence of verified phases
 with a human approval boundary between them.
@@ -47,6 +52,13 @@ duplicate checks and the exact launch in steps 4–5 below. There is no
 preceding phase to observe. Record the first attempt (run state `QUEUED`),
 then establish the heartbeat through the pending `start` route. A plan-only
 request still requires a request to start before execution.
+
+For a single approved launch containing multiple Slurm jobs, bind every
+node, condition and resource limit to the launch before submission. Use
+the project submitter once under the controller or the approved native
+bundle path in `SLURM.md`. Never put an unapproved later phase in the
+graph. Treat planned children as existing jobs on every wake. Require
+their evidence before advancing. A claim with no receipt blocks replay.
 
 ## Per-phase loop
 

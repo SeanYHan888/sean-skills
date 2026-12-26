@@ -15,6 +15,9 @@ unless they also own the job lifecycle.
 
 ### Slurm
 
+For dependent jobs read `SLURM.md`. Resolve every recorded job including
+conditional and archive children before classifying the workflow.
+
 - Run every Slurm command with `TZ=UTC`; Slurm prints the cluster's local
   zone otherwise, with no marker.
 - Resolve identity and current state with `squeue`, then

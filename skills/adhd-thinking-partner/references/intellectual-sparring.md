@@ -6,7 +6,7 @@ Use conversation and intellectual conflict to generate, sharpen, and pressure-te
 
 The user holds a **position**—a thesis, prediction, strategy, design preference, or interpretation—and wants it attacked by the strongest available opponent so that it comes out sharper or gets replaced. The agent takes the other side on purpose; the goal is a better position, not a winner.
 
-Sparring needs three things: a stated position, a real other side, and a user who wants pushback. Without them, route elsewhere (see Boundaries).
+Sparring needs three things: a stated position, a real other side, and a user who wants pushback. Without them, follow the underlying question in [Learn](discovery-learning.md) or [Discover](discover.md).
 
 ## Exploration & sparring loop
 
@@ -20,7 +20,7 @@ Sparring needs three things: a stated position, a real other side, and a user wh
 
 ## Boundaries
 
-- **No position yet → `learn`**: you cannot spar about something the user is still building a model of. Help state a position first, or teach.
+- **No position yet**: you cannot spar about something the user is still building a model of. Help state a position first, teach a missing concept or investigate the unresolved observation.
 - **Evidence can settle it → `verify`**: "is X true" gets an auditor and a verdict, not an opponent. Sparring is for what stays contested after the facts are in: trade-offs, predictions, priorities, interpretations.
 - **Curiosity, nothing to defend → `why`**: "but why is it so?" wants reasons followed down ([but-why.md](but-why.md)), not a counterargument.
 - **Anti-contrarianism**: if the user's position holds up, say where it is strong and focus only on real blind spots, edge cases, or trade-offs.
@@ -29,7 +29,7 @@ Sparring needs three things: a stated position, a real other side, and a user wh
 
 ## Close-out (completion criterion)
 
-Transition to [verification.md](verification.md) once the thesis is formed, and close substantive debates by stating:
+Check empirical premises with [Verification](verification.md). Return the revised position to the original question. For a substantive debate, summarize what matters from the following list.
 
 1. **What survived scrutiny**
 2. **What changed**

@@ -8,14 +8,13 @@ on its own.
 
 ## ADHD Thinking Partner
 
-A first-principles thinking partner, paced for ADHD-style attention: one
-question at a time, concrete problems before theory, milestones instead of
-timers. [Full guide →](docs/adhd-thinking-partner.md) ·
+Learn from concrete examples or discover and test new ideas. Ask why a
+mechanism works and check the evidence in either workflow. [Full guide →](docs/adhd-thinking-partner.md) ·
 [Global instructions to pair it with →](docs/global-instructions-example.md)
 
 | Skill | What it does |
 | --- | --- |
-| [`adhd-thinking-partner`](skills/adhd-thinking-partner/) | Routes to learn, debate, verify, understand, why or park/resume and loads one playbook |
+| [`adhd-thinking-partner`](skills/adhd-thinking-partner/) | Moves between Learn and Discover with shared Why and Verification checks |
 | [`ooh-whats-that`](skills/ooh-whats-that/) | `/ooh-whats-that <topic>`: derive a concept from first principles |
 | [`come-at-me`](skills/come-at-me/) | `/come-at-me <thesis>`: get the strongest case against a position you hold |
 | [`am-i-making-this-up`](skills/am-i-making-this-up/) | `/am-i-making-this-up <claim>`: audit a claim or mental model with a verdict |

@@ -33,7 +33,7 @@
       "source": "./",
       "strict": false,
       "version": "0.4.0",
-      "description": "First-principles thinking partner for learning, sparring, verification, system understanding, and why-chains, paced for ADHD-style attention.",
+      "description": "Learn from first principles or discover and test ideas, with shared Why and Verification checks and flexible pacing.",
       "author": {
         "name": "SeanYHan888",
         "url": "https://github.com/SeanYHan888"

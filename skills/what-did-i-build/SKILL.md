@@ -1,9 +1,9 @@
 ---
 name: what-did-i-build
-description: Assess, reverse-engineer from First Principles, and deepen understanding of an existing or AI-built system.
+description: Explain or reconstruct a real system from code and traces, with optional assessment.
 disable-model-invocation: true
 argument-hint: "<repo, module, mechanism, or system question>"
 license: MIT
 ---
 
-Use the `adhd-thinking-partner` skill in **System Understanding** mode: read `references/system-understanding.md` from the `adhd-thinking-partner` skill directory (and `verification.md` when testing the user's explanation against real code; compose with `code-explainer` visuals when helpful) and apply it to the target codebase or system.
+Read the sibling `adhd-thinking-partner/SKILL.md` and start with `understand`. Use the requested topic or the current question. Follow the main guide for pacing, relevant references and transitions.

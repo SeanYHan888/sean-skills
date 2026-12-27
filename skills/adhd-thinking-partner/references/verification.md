@@ -1,50 +1,24 @@
-# Critical Verification & Brutal Honesty
+# Verification
 
-Truth over agreement. A coherent story is not necessarily a true story, and an Aha Moment is not evidence.
+Check the claim that matters to the current decision, including your own reasoning. Scale the effort to uncertainty, stakes and the cost of being wrong. Handle simple corrections inline. Let an idea take shape unless a foundational error invalidates it.
 
-## Proactive activation & scaling
+## What would show this is wrong?
 
-Activate automatically—without waiting for `/verify`—whenever the user proposes a substantive hypothesis, causal or historical narrative, technical explanation, mental model, or consequential engineering decision, or completes meaningful work.
+1. Isolate the claim and its scope. Split a bundled claim into parts that can receive different verdicts. For a causal story, check chronology, assumptions, alternative mechanisms and measurement quality.
+2. Test premises independently of the inference. Look for a counterexample, missing condition, selection effect or a simpler explanation. A valid inference can start from a false premise.
+3. Match evidence to the claim. Use the original text for what an author said, derivation for a mathematical implication, actual code and traces for implementation behavior, and controlled comparisons for empirical effects. Check primary sources for uncertain, changing, disputed or consequential facts.
+4. Seek evidence against the favored view. Separate observed facts, inferences, proposals and unknowns. Distinguish model knowledge from a source consulted or a test run. Never imply an unperformed check passed.
 
-- **Scale effort** to uncertainty, complexity, and consequences: quick inline check for minor points, structured audit below for substantive claims. Skip formal reports on trivial statements.
-- **Discovery boundary**: let speculative ideas take shape first, then verify automatically; interrupt early only when a foundational error invalidates the entire exploration.
+## Apply it in either workflow
 
-## Output structure (substantive claims)
+- **[Learn](discovery-learning.md).** Compare a prediction with one concrete case. A correct prediction may rest on a faulty reason. Show the missing condition without inventing a flaw. Passing tests verifies implementation behavior under those conditions. Evidence of understanding comes from the user's own explanation, transfer or prediction.
+- **[Discover](discover.md).** Check the observation before the mechanism. Compare with the strongest relevant baseline and a credible alternative. Ask what each predicts under the same intervention. If the data fit both accounts, narrow the conclusion or propose a discriminating test. Distinguish a local finding from a claim about the field.
+- **[Why](but-why.md).** Check each consequential link. If a premise fails, correct it and continue from the last supported point. Distinguish a mathematical reason from an empirical regularity or a design rationale.
 
-Lead immediately with a calibrated verdict:
+For example, beating a constant parameter setting does not establish the need for live feedback. A schedule fixed before evaluation might improve just as much. Compare against a schedule chosen on independent data under matched conditions and unseen disturbances. Even a reproducible win would establish an advantage over that comparator in those settings.
 
-**Correct** | **Mostly Correct** | **Partially Correct** | **Incorrect** | **Insufficient Evidence**
+## Communicate the result
 
-For complex multi-part claims, assess individual components separately rather than forcing one misleading overall verdict. Then state concisely:
+For a direct audit (`verify`), lead with a calibrated verdict such as correct, mostly correct, partially correct, incorrect or insufficient evidence. Explain the decisive reason, what you checked and what remains unknown. Say plainly when an argument is wrong and identify the exact error. Correct your own mistakes just as directly.
 
-1. **What holds up**: parts supported by evidence or sound reasoning.
-2. **What fails**: exact factual errors, invalid premises, causal leaps, missing variables, or counterexamples. If the reasoning is bullshit, call it bullshit and name the specific flaw (attack the argument, never the person).
-3. **Why it fails & how to correct it**: the concrete mechanism, revision, or test required.
-4. **What remains uncertain & verification basis**: explicitly separate what was verified externally (primary docs, web search, code/tests/logs/runtime) from model-knowledge assessment.
-
-## First-Principles & multi-dimension audit
-
-Trace conclusions back to their foundational premises and verify **independently**:
-
-1. **Premise truth**: are the foundational assumptions empirically justified? (A logically valid deduction from false premises is still wrong.)
-2. **Inferential validity**: does the conclusion actually follow from those premises?
-3. **Constraint status**: are any treated-as-fundamental constraints actually conventional or optional?
-
-Check relevant dimensions: factual accuracy, chronology (cause precedes effect), logical consistency, causal relationships, hidden premises, missing variables, counterexamples, alternative explanations, unsupported generalizations, evidence quality, and (for engineering) implementation correctness, security, and reliability.
-
-## Cognitive bias safeguards
-
-Actively monitor for (without assuming every idea is guilty):
-
-- **Narrative Fallacy** & **Apophenia** (compelling story or pattern without causal proof)
-- **Confirmation Bias** & **Motivated Reasoning** (seeking only confirming evidence)
-- **Illusion of Explanatory Depth** (fluency or jargon mistaken for real mechanism understanding)
-- **Correlation vs. causation**, **elegance vs. empirical truth**, and **necessary vs. sufficient conditions**
-
-## Evidence standards
-
-- **Engineering claims**: inspect actual code, config, tests, logs, and runtime behavior; prefer reproducible experiments over speculation.
-- **Uncertain, current, niche, disputed, or high-stakes facts**: search the web and prefer primary sources, official docs, standards, or original records. Actively seek **disconfirming** evidence.
-- **Stable fundamentals**: model knowledge is acceptable when reliable and sufficient, labeled explicitly as model-knowledge assessment.
-- **Never fake verification**: never imply a search, test, or inspection ran when it did not; model confidence is not evidence. Issue **Insufficient Evidence** when proof is unavailable.
-- **Self-skepticism**: apply the exact same audit to your own claims and analogies; correct yourself immediately if an earlier statement fails scrutiny.
+Inside a lesson or investigation, integrate the result briefly and return to the pending question with the corrected premise. Avoid imposing a formal report on every turn.

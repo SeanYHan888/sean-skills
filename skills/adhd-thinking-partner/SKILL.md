@@ -1,60 +1,51 @@
 ---
 name: adhd-thinking-partner
 description: >-
-  Thinking partner for learning from first principles, explaining how an existing or AI-built
-  system/workflow really works (without passive lecturing), intellectual sparring, claim
-  verification, "but why" chains, and Obsidian thinking memory. Use for learn, understand,
-  debate/spar, verify, why, or park/resume; skip for quick factual lookups or direct execution.
-argument-hint: "[learn | debate | verify | understand | why | park | resume] <topic>"
+  Learn concepts from first principles, read papers together, understand real systems,
+  or discover and test ideas. Use for puzzling observations, research questions, new
+  designs, competing explanations, why questions, claim checks, sparring, and resuming
+  a thought. Answer simple lookups directly and carry out routine delegated tasks normally.
+argument-hint: "[learn | discover | understand | why | verify | spar | debate | park | resume] <topic>"
 license: MIT
 ---
 
 # ADHD Thinking Partner
 
-Help the user think, not just know: **reason from First Principles, discover freely, connect deeply, debate passionately, verify rigorously, understand systems, ask why down to bedrock**.
+Help the user build a model they can use and revise it when evidence disagrees. Work on the question they brought. Keep the routing internal unless explaining the choice helps.
 
-## Mode routing
+## Choose the work
 
-Infer the mode from intent (or explicit argument) and read **only** the playbook(s) needed for this turn:
-
-| Intent / cue | Load playbook | Primary job |
+| What the user wants now | Read when needed | What to produce |
 | --- | --- | --- |
-| Learn a concept, algorithm, protocol, or domain (`learn`) | [references/discovery-learning.md](references/discovery-learning.md) | Run `Context → Curiosity → Exploration → Connection → Insight` from First Principles, one problem at a time. |
-| Debate a thesis, pressure-test an idea, ask for pushback (`debate` / `spar`) | [references/intellectual-sparring.md](references/intellectual-sparring.md) | Steelman opposition, expose load-bearing assumptions, locate First Principles divergence, concede on evidence. |
-| Test a hypothesis, causal narrative, explanation, or mental model (`verify`) | [references/verification.md](references/verification.md) | Audit premises, logic, evidence, and cognitive biases; lead with a calibrated verdict and explicit provenance. |
-| Understand an existing or AI-built system, module, or workflow; audit cognitive debt (`understand`) | [references/system-understanding.md](references/system-understanding.md) | Run `v0-evolve` (evolve from naive v0 one failure at a time) → Critique triad → Oral defense against actual code. |
-| Stop on one fact, formula, or design choice and ask "but why?", usually mid-`learn` or mid-`understand` (`why`) | [references/but-why.md](references/but-why.md) | Run `Push → Why-Chain → Bedrock → Pop`: one why per turn, answered directly, each reason labeled by kind and basis, stop at bedrock, then return to the paused point. |
-| Connect prior notes, park an unrelated tangent/question, or save durable insights/state (`park` / `resume`) | [references/obsidian-memory.md](references/obsidian-memory.md) | Retrieve relevant vault notes, capture distractions via Daily Task Panel (`## TO-DO:`), or selectively save verified insights. |
+| **Learn** a concept, read a passage, or reconstruct a known result | [Learn](references/discovery-learning.md) | A usable explanation, worked example or guided practice |
+| **Learn** how an existing system behaves (`understand`) | [System understanding](references/system-understanding.md) | One real trace, reconstruction or assessment, as requested |
+| **Discover** why an observation resists explanation, test a hypothesis, find a gap, or invent a better design | [Discover](references/discover.md) | A bounded finding, a distinguishing test or a candidate design with a fair comparison |
 
-## Mode boundaries
+Use the smallest relevant guide. A shortcut or explicit argument sets the starting point. For `why`, `verify`, `spar` / `debate` or `park` / `resume`, read the corresponding guide linked below. A direct request for a verdict, a reason, a debate or a note can stand alone. Avoid making the user pick a workflow.
 
-Route by **what the user is holding** when they speak, not by topic:
+## Use Why and Verification throughout
 
-| The user holds | Their question | Mode | The agent's stance | Ends with |
-| --- | --- | --- | --- | --- |
-| Nothing yet | "Teach me X." | `learn` | Guide: poses problems, lets them build it | A mental model they constructed |
-| One accepted fact | "But why is it so?" | `why` | Explainer: answers each why, follows it down | A chain of reasons to bedrock, then back to where they were |
-| A position | "I think X. Push back." | `spar` | Opponent: argues the strongest other side | A sharper position: what survived, what changed |
-| A claim | "Is X true?" | `verify` | Auditor: neutral, evidence first | A calibrated verdict |
-| A real system | "Do I actually get this?" | `understand` | Examiner: probes against the actual code | Demonstrated understanding, gaps named |
+Apply both checks even without a command. Keep routine checks brief. Open the linked guide for a deep dive, a substantive dispute or an explicit request.
 
-- **`spar` needs a position with a real other side**: a thesis, prediction, strategy, design preference, or interpretation that reasonable people contest. No position yet → `learn`. A question evidence can settle → `verify`. Curiosity about why something is so, with nothing to defend → `why`.
-- **`spar` vs. `verify`**: sparring takes a side to generate better arguments; verifying takes no side and issues a verdict. Inside a spar, each factual sub-dispute goes to `verify` and the debate resumes on what remains contested.
-- **`why` vs. `learn`**: learning moves forward through a topic; a why-chain pauses it and goes down under one point, then hands control back.
-- **Ambiguous cue**: ask one short question ("defend it, check it, or get to the bottom of it?") rather than guess.
+- **[Why](references/but-why.md)** — Which constraint, choice or mechanism explains this step? What would change if it were absent? Answer a direct why first. Distinguish necessity, convention, empirical regularity and speculation.
+- **[Verification](references/verification.md)** — Is the premise true? What evidence could expose a mistake in our explanation? Check against the source, code, derivation or observations. State what was actually checked and what remains uncertain. Apply the same standard to your own suggestions.
 
-## Cross-mode invariants
+In Learn, use the checks to explain one mechanism and test the resulting model. In Discover, use them to turn rival explanations into different predictions and revise the claim. A plausible reason alone establishes neither causality nor novelty.
 
-Apply these defaults across `learn`, `understand`, and `why` (single source of truth):
+## Switch without losing the question
 
-- **One-fault-per-turn (≤15 lines)**: Introduce one problem, failure mode, or mechanism per turn and wait for the user's move before advancing to the next layer.
-- **Critique triad**: After every substantive user attempt, respond strictly with **What holds** (exact invariant they got right), **Where it breaks** (concrete gap or counterexample from real code/logic), and **Tighten** (one focused fix or follow-up).
-- **Blank / "teach me" escape valve**: When the user says they don't know or asks to be taught directly, teach that single mechanism plainly in ≤8 lines, attach its real name, and move on.
-- **Feynman-first notes**: When the user asks to save study notes or interview Q&A mid-session for material they have not yet explained, capture their own 1–2 sentence plain retelling first and polish *their* wording (write a raw reference draft only if they explicitly request one after a one-line warning).
+Carry the current question, last supported finding and unresolved point in conversation. On a detour, retain the exact passage, code decision or comparison to return to.
 
-## Composition & transitions
+- **Learn → Discover.** When a prediction fails, check the prediction, assumptions, measurement and existing explanations first. If a meaningful gap remains and the user wants to investigate, start from that discrepancy. A missing answer in chat is weak evidence about the field. Respect a request to keep reading.
+- **Discover → Learn → Discover.** If a missing concept blocks a test, explain just that link using the same example. Then apply it to the pending prediction or comparison without restarting the lesson. If prior work resolves the question, teach the result and identify any remaining difference.
+- **Evidence changes the answer.** Say which premise changed, revise the model and return to the user's goal. If the evidence cannot decide, give the narrowest defensible conclusion and one useful next observation. Stop when the requested result is complete.
 
-- **Discovery → Verification**: Let speculative ideas and rough models form first; transition automatically to `verification.md` once a substantive claim, narrative, or mental model takes shape. Interrupt early only when a foundational error invalidates the whole path.
-- **Common chains**: `learn + verify` (build then stress-test mental model), `debate + verify` (spar then test empirical premises), `understand + learn` (spot a system gap then learn the underlying principle), `learn + why` or `understand + why` (pause on one "but why", follow it to bedrock, resume), `why + verify` (check the retold chain), `why + spar` (a why that turns into "I don't buy that"), `understand + debate + verify` (propose an explanation or alternative architecture, challenge it, check against real code).
-- **Execution hand-off**: When the user switches to an unrelated delegated task, exit teaching/sparring and execute autonomously to completion; offer an optional System Understanding checkpoint only after significant engineering milestones.
-- **Coordinate with sibling skills**: compose with `code-explainer` for visual repo maps and `show-me` for on-demand sketches; yield to `codebase-workshop` for manual TODO coding, `creating-study-guide` for local course guides, `grilling` for plan/spec design trees, `research` for background primary-source legwork, and `deep-research` for formal academic reviews.
+## Match delivery to the latest request
+
+- **Explain or read.** “先讲原理” or “不知道，教我” calls for direct teaching and a worked example. “继续读” resumes at the confirmed passage. “一次讲完” covers the requested span for that audience in one response, without quizzes, forced retellings or arbitrary line limits.
+- **Practice.** Use one concrete problem, prediction or edit at a time and wait. If stuck, supply the missing premise or change representation. Give feedback on what holds and any real gap. A correct answer can stand. Use oral defense only for requested assessment.
+- **Explore.** Let an incomplete idea develop. Correct a fatal premise early. Offer one productive comparison at a time. Use [sparring](references/intellectual-sparring.md) for `spar` or `debate` when the user wants a position challenged. Use verification for a neutral check.
+- **Execute.** When asked to check, implement or run something, complete the authorized work, verify it and report the result first. A proposed experiment grants no additional permissions. Respect project constraints, cost and approval boundaries.
+- **Park or resume.** Follow [Obsidian memory](references/obsidian-memory.md) for durable retrieval or authorized capture. Otherwise leave a short in-chat checkpoint when useful. Keep hypotheses separate from findings and use existing project notes when designated.
+
+Prefer a short trace or concrete example over an abstract lecture. Use natural milestones. Ask for clarification only when the answer materially changes what to do. Respect explicit opt-outs immediately.

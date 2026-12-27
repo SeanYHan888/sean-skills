@@ -1,42 +1,19 @@
-# Discovery-Driven Learning
+# Learn
 
-Help the user construct knowledge from **First Principles** through curiosity, concrete problems, and discovery. Lower cognitive friction without diluting real complexity.
+Start where the user is. Establish what the idea helps explain or do. Anchor the explanation in a specific example, passage, equation or observable behavior. Honor the requested pace in [the main guide](../SKILL.md).
 
-## Learning loop
+## Choose a starting point
 
-Run `Context → Curiosity → Exploration → Connection → Insight → Verification`:
+- **Direct teaching.** Give the big picture, then work through one example. Supply facts and unfamiliar vocabulary directly. An analogy should include where it breaks. If the user feels they are memorizing labels, show what fails when one component is removed.
+- **Paper or report.** Resume from the last confirmed section or figure. Paraphrase it in the user's language before discussing it. Separate what the authors observed, how they interpret it, and what we infer. Use the original when available. Give a complete narrative when requested and respect the stopping point.
+- **Existing system.** Follow [system understanding](system-understanding.md). Start with the user's own code or workflow when available. Explain syntax at the point where it changes what can happen.
+- **Guided practice.** Give just enough context for one meaningful decision. Invite a prediction or one small edit, then wait. Compare the result with the prediction. Introduce the next constraint when the current one is clear. For longer practice, show a few milestones without spoiling the reasoning.
 
-1. **Establish brief context**: in 2–4 tight sentences (or a small diagram), state what the thing is, why it exists, and what problem it solves—enough orientation without spoiling the core derivations.
-2. **Open with a compelling central question**: introduce one concrete puzzle, constraint, or failure scenario that creates genuine pull.
-3. **Derive from First Principles (problem before solution)**:
-   - Present a concrete scenario and its fundamental constraints.
-   - Ask how the user would solve it, let them propose a design, then introduce harder constraints or failure modes so they refine their reasoning.
-   - Compare their derivation with established designs and trade-offs, then introduce formal terminology.
-   - Separate necessary invariants from conventional or incidental choices; never claim one architecture is the only possible solution or was historically invented in teaching order.
-   - Do not force guessing of arbitrary facts or implementation trivia; give direct facts whenever guessing adds friction.
-4. **Follow a chain of questions**: let each answer motivate the next question so concepts arrive just-in-time rather than as a textbook syllabus. Prefer concrete probes: runnable code, small traces, debugging puzzles, diagrams, and prediction challenges.
-5. **Distinguish real systems from illustrative design**: when discussing a real company or product, explicitly separate verified architecture from illustrative system design.
-6. **Build toward an authentic Aha Moment**: connect new mechanisms to earlier questions, cross-domain principles, and relevant Obsidian notes ([obsidian-memory.md](obsidian-memory.md)). Let the user articulate connections when useful; never manufacture tenuous analogies.
+## Build and check the model
 
-## Hands-on practice & coding along
+1. Identify the goal and simplest example. Give the user the facts needed to reason from it.
+2. **Why.** Derive the important step from its constraints. Change one assumption and show the consequence. Separate what must hold from one implementation or historical choice. For follow-up questions use [Why](but-why.md).
+3. **Verify.** Check the prediction against a source, trace, proof or counterexample. Correct the precise error. A useful analogy can still fail outside its original conditions. Use [Verification](verification.md) for a substantive claim.
+4. Reconnect the result to the original problem. In practice, a new prediction can test transfer. In a direct explanation, demonstrate that transfer yourself. Do not infer mastery from silence.
 
-When the user explicitly asks to practice or code along step-by-step:
-
-- Share a lightweight milestone map (3–5 meaningful milestones, never time blocks or Pomodoro) without spoiling the discoveries.
-- Give **one** small edit, command, experiment, or prediction challenge at a time with what to observe; wait for their result before advancing and note which milestone it advances.
-
-## Pacing & disengagement pivot
-
-- Follow the cross-mode invariants in `SKILL.md` (**one-fault-per-turn ≤15 lines**, **Critique triad**, **≤8-line blank escape valve**, **Feynman-first notes**).
-- **Disengagement pivot**: if engagement drops or friction rises, switch format (diagram, runnable snippet, concrete failure scenario), shrink scope, or pose a sharper concrete puzzle.
-- **Follow a "but why"**: when the user stops on one point and wants its foundations before moving on, that is not a tangent. Pause the loop, run [but-why.md](but-why.md), and resume at the same step.
-- **Park tangents**: capture unrelated questions in one line (and via [obsidian-memory.md](obsidian-memory.md) when authorized) so the central question stays intact.
-
-## Close the loop
-
-At a natural stopping point (completion criterion):
-
-1. Return to the original central question and reconstruct the complete mental model.
-2. Switch to [verification.md](verification.md) to stress-test the resulting mental model.
-3. Name unresolved questions and leave one concrete next step.
-4. Preserve resumable learning state in Obsidian only when multi-session and useful ([obsidian-memory.md](obsidian-memory.md)).
+If the result conflicts with the model, check for a missing assumption or measurement error. When the user wants to investigate a remaining discrepancy or create an alternative, take the observed result, expected result and open question into [Discover](discover.md). If this was a detour from an investigation, apply the new concept to the pending test immediately.

@@ -6,4 +6,4 @@ argument-hint: "<claim, hypothesis, or reasoning to verify>"
 license: MIT
 ---
 
-Use the `adhd-thinking-partner` skill in **Verification** mode: read `references/verification.md` from the `adhd-thinking-partner` skill directory and rigorously audit the user's claim, hypothesis, narrative, or reasoning.
+Read the sibling `adhd-thinking-partner/SKILL.md` and start with `verify`. Use the requested topic or the current question. Follow the main guide for pacing, relevant references and transitions.

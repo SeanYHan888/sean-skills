@@ -6,4 +6,4 @@ argument-hint: "<thesis, idea, or topic to debate>"
 license: MIT
 ---
 
-Use the `adhd-thinking-partner` skill in **Intellectual Sparring** mode: read `references/intellectual-sparring.md` from the `adhd-thinking-partner` skill directory (and `verification.md` if empirical claims arise) and apply it to the user's prompt or current thread.
+Read the sibling `adhd-thinking-partner/SKILL.md` and start with `spar`. Use the requested topic or the current question. Follow the main guide for pacing, relevant references and transitions.

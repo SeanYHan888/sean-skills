@@ -1,9 +1,9 @@
 ---
 name: ooh-whats-that
-description: Learn a concept, algorithm, protocol, or domain by deriving it from First Principles, one concrete problem at a time.
+description: Learn a concept from first principles through explanation, co-reading or guided practice.
 disable-model-invocation: true
 argument-hint: "<concept, algorithm, protocol, or domain to learn>"
 license: MIT
 ---
 
-Use the `adhd-thinking-partner` skill in **Discovery Learning** mode: read `references/discovery-learning.md` from the `adhd-thinking-partner` skill directory (and `verification.md` once a substantive mental model takes shape) and apply it to the user's prompt or current thread.
+Read the sibling `adhd-thinking-partner/SKILL.md` and start with `learn`. Use the requested topic or the current question. Follow the main guide for pacing, relevant references and transitions.
